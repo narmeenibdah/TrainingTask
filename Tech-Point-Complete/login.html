@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Tech Point</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></head>
+<body><!-- Shared navigation: preserve the same order on every page. -->
+<a class="skip-link" href="#main-content">Skip to content</a><nav class="navbar navbar-expand-xl tech-navbar" aria-label="Main navigation"><div class="container"><a class="navbar-brand" href="index.html">Tech Point<span class="brand-dot">.</span></a><button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open navigation"><span class="navbar-toggler-icon"></span></button><div class="d-none d-xl-flex ms-auto"><ul class="navbar-nav flex-row gap-1"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="services.html">Services</a></li><li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li><li class="nav-item"><a class="nav-link" href="products.html">Products</a></li><li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li><li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li><li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="login.html">Admin Login</a></li></ul></div></div></nav><div class="offcanvas offcanvas-end tech-offcanvas" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuTitle"><div class="offcanvas-header"><h2 class="offcanvas-title h5" id="siteMenuTitle">Tech Point</h2><button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><nav aria-label="Mobile navigation"><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="services.html">Services</a></li><li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li><li class="nav-item"><a class="nav-link" href="products.html">Products</a></li><li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li><li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li><li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="login.html">Admin Login</a></li></ul></nav></div></div>
+
+    <main id="main-content" class="signin-page" tabindex="-1"><div>
+    <!-- Sign-in is an interface demonstration; no identity service is connected. -->
+    <section class="signin-stage" aria-labelledby="signin-title"><div class="container"><div class="signin-shell"><div class="row g-0">
+        <div class="col-lg-6"><div class="signin-welcome"><a class="signin-home-link" href="index.html"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Back to Home</a><span class="signin-eyebrow">TECH POINT / WORKSPACE PREVIEW</span><h1 id="signin-title">A clearer view.<br><span>A thoughtful beginning.</span></h1><p class="signin-intro">Welcome back to the Tech Point experience. Explore the interface behind the work, from project priorities to the next useful step.</p><div class="signin-workspace-art" aria-hidden="true"><div class="signin-art-bar"><span>● ● ●</span><span>PROJECT WORKSPACE / DEMO</span></div><div class="signin-art-content"><div class="signin-art-heading"><i class="bi bi-grid"></i><span>Make room for<br>what matters.</span></div><div class="signin-art-tiles"><div><i class="bi bi-folder2-open"></i><span>Projects</span></div><div><i class="bi bi-check2-square"></i><span>Priorities</span></div><div><i class="bi bi-bar-chart-line"></i><span>Clarity</span></div></div></div></div><div class="signin-welcome-foot"><i class="bi bi-info-circle" aria-hidden="true"></i><p>Fictional university project. The dashboard is a public preview, not a protected account area.</p></div></div></div>
+        <div class="col-lg-6"><div class="signin-form-area"><div class="signin-form-heading"><span class="signin-lock-mark"><i class="bi bi-person-badge" aria-hidden="true"></i></span><span class="eyebrow">ADMIN LOGIN / DEMONSTRATION</span><h2>Welcome to Tech Point.</h2><p>Try the validation, then explore the demo at your own pace.</p></div><div id="signin-demo-notice" class="signin-demo-notice"><i class="bi bi-info-circle" aria-hidden="true"></i><p>University demonstration only. Authentication is not connected. Do not enter real account credentials.</p></div>
+            <!-- No field names, remote action, or persistence; the submit control is enabled only after validation attaches. -->
+            <form id="demoSignIn" class="needs-validation" novalidate autocomplete="off" aria-describedby="signin-demo-notice signinFormHelp">
+                <div class="mb-4"><label class="form-label" for="email">Email Address <span>(required)</span></label><input class="form-control" type="email" id="email" required maxlength="254" autocomplete="off" placeholder="viewer@example.com" aria-describedby="signinEmailHelp signinEmailError"><div class="invalid-feedback" id="signinEmailError">Enter a valid sample email address, such as viewer@example.com.</div><div class="form-text" id="signinEmailHelp">Use a fictional address. No ownership or account check is performed.</div></div>
+                <div class="mb-3"><label class="form-label" for="password">Password <span>(required)</span></label><div class="signin-password-row"><input class="form-control" type="password" id="password" required minlength="8" maxlength="128" autocomplete="off" placeholder="A dummy password, at least 8 characters" aria-describedby="signinPasswordHelp signinPasswordError"><button class="btn btn-outline-primary" type="button" id="demoPasswordToggle" aria-controls="password" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" id="signinEye" aria-hidden="true"></i><span id="signinToggleText">Show</span></button></div><div class="invalid-feedback" id="signinPasswordError">Enter a dummy password with 8–128 characters; spaces alone do not count.</div><div class="form-text" id="signinPasswordHelp">Demonstration rule only, not a password-strength assessment. Never use a real password.</div></div>
+                <div class="signin-form-options"><div class="form-check"><input class="form-check-input" type="checkbox" id="rememberDemo" aria-describedby="signinRememberHelp"><label class="form-check-label" for="rememberDemo">Remember me <span>(demo only)</span></label></div><button class="signin-recovery-link" type="button" data-bs-toggle="modal" data-bs-target="#signinRecovery">Forgot Password? <span>(demo info)</span></button></div><p id="signinRememberHelp" class="signin-small">This checkbox changes its visual state only. It never remembers an account or saves credentials.</p>
+                <button class="btn btn-primary signin-submit w-100" id="signinSubmit" type="submit" disabled>Sign In <span class="signin-button-note">— demo validation</span><i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button><p id="signinFormHelp" class="signin-small mt-3">Checks run locally. No account is authenticated, no credentials are sent or saved, and no automatic redirect occurs.</p><p class="signin-error-summary" id="signinFeedback" role="status" aria-live="polite" aria-atomic="true"></p><div class="alert alert-info d-none mt-3" id="signinResult" role="status" aria-live="polite">Demo form validated. Authentication is not connected. You have not been signed in. Nothing was sent or saved.</div><noscript><p class="notice mt-3">JavaScript is required for validation and password visibility. Sign In remains disabled. You can still explore the public dashboard using the link below.</p></noscript>
+            </form>
+            <div class="signin-dashboard-invitation"><span>Looking around?</span><a class="btn btn-outline-primary w-100" href="dashboard.html">Explore Demo Dashboard <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a><p>No account or credentials required.</p></div>
+        </div></div>
+    </div></div></div></section>
+
+    <!-- Security information explains boundaries instead of claiming production security. -->
+    <section class="signin-info-section" aria-labelledby="signin-security-title"><div class="container"><div class="signin-security-heading"><span class="eyebrow">KNOW WHAT YOU’RE EXPLORING</span><h2 id="signin-security-title">Clear boundaries. An honest demonstration.</h2><p>This page shows interaction design and form validation. It does not implement a secure authentication system.</p></div><div class="row g-4"><div class="col-md-4"><article class="signin-security-card h-100"><i class="bi bi-person-check icon-tile" aria-hidden="true"></i><h3>Sample credentials only</h3><p>Use made-up values to explore required fields and validation feedback. No real identity is requested or verified.</p></article></div><div class="col-md-4"><article class="signin-security-card h-100"><i class="bi bi-hdd icon-tile" aria-hidden="true"></i><h3>No credential storage</h3><p>The demo does not send entries, set account cookies, or save passwords in browser storage. Remember me has no persistence.</p></article></div><div class="col-md-4"><article class="signin-security-card h-100"><i class="bi bi-unlock icon-tile" aria-hidden="true"></i><h3>A public workspace preview</h3><p>The dashboard contains fictional project data. It remains accessible independently of this form and is not a protected admin area.</p></article></div></div><p class="signin-browser-note">Your browser or password manager may offer its own autofill or saving features. Those are separate from this demonstration; do not enter real credentials.</p></div></section>
+
+    <!-- Recovery information has no email input and never simulates a recovery request. -->
+    <div class="modal fade" id="signinRecovery" tabindex="-1" aria-labelledby="signinRecoveryTitle" aria-describedby="signinRecoveryNotice" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h4" id="signinRecoveryTitle">Password recovery · demonstration info</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close recovery information"></button></div><div class="modal-body"><span class="icon-tile mb-3"><i class="bi bi-key" aria-hidden="true"></i></span><p id="signinRecoveryNotice">Password recovery is not connected. No reset link or email can be sent from this website.</p><p>This university project does not create accounts or store passwords, so there is no account to recover. In a real system, recovery would need a secure server-side process and appropriate identity checks.</p><p class="small text-muted mb-0">You can explore the demonstration dashboard directly without signing in.</p></div><div class="modal-footer"><button class="btn btn-outline-primary" type="button" data-bs-dismiss="modal">Close</button><a class="btn btn-primary" href="dashboard.html">Explore Demo Dashboard</a></div></div></div></div>
+</div></main><footer class="site-footer"><div class="container"><div class="row g-4 text-start"><div class="col-md-5"><a class="h4" href="index.html">Tech Point<span class="brand-dot">.</span></a><p class="mt-3">Thoughtful design. Practical technology.<br>Digital experiences built around people.</p></div><div class="col-6 col-md-3"><h2 class="h6">Explore</h2><a href="services.html">Services</a><a href="projects.html">Our work</a><a href="products.html">Products</a></div><div class="col-6 col-md-4"><h2 class="h6">Let's connect</h2><a href="contact.html">Project enquiry</a><a href="faq.html">Help & answers</a><a href="blog.html">Learning journal</a></div></div><div class="footer-bottom"><p>&copy; 2026 Tech Point · University training project</p><p>Fictional company. Illustrative projects, people, and data.</p></div></div></footer>
+
+    
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script src="site.js"></script><!-- Page-local validation demonstration. No network, account, storage, or redirect behavior. -->
+<script>
+(() => {
+    'use strict';
+    const form = document.getElementById('demoSignIn');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const toggle = document.getElementById('demoPasswordToggle');
+    const icon = document.getElementById('signinEye');
+    const toggleText = document.getElementById('signinToggleText');
+    const feedback = document.getElementById('signinFeedback');
+    const result = document.getElementById('signinResult');
+    const validate = () => {
+        const emailValue = email.value.trim();
+        email.setCustomValidity(!emailValue || emailValue.length > 254 ? 'Enter a valid sample email address.' : '');
+        const length = Array.from(password.value).length;
+        password.setCustomValidity(!password.value.trim() || length < 8 || length > 128
+            ? 'Enter a dummy password with 8–128 characters; spaces alone do not count.' : '');
+    };
+    const clearResult = () => {
+        feedback.textContent = '';
+        result.classList.add('d-none');
+    };
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        clearResult();
+        email.value = email.value.trim();
+        validate();
+        form.classList.add('was-validated');
+        const valid = form.checkValidity();
+        [email, password].forEach(field => field.setAttribute('aria-invalid', String(!field.checkValidity())));
+        if (valid) {
+            result.classList.remove('d-none');
+        } else {
+            feedback.textContent = 'Please correct the highlighted fields. Authentication is not connected; nothing was sent.';
+            [email, password].find(field => !field.checkValidity())?.focus();
+        }
+    });
+    form.addEventListener('input', () => {
+        clearResult();
+        if (form.classList.contains('was-validated')) {
+            validate();
+            [email, password].forEach(field => field.setAttribute('aria-invalid', String(!field.checkValidity())));
+        }
+    });
+    toggle.addEventListener('click', () => {
+        const show = password.type === 'password';
+        password.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        toggle.setAttribute('aria-pressed', String(show));
+        toggleText.textContent = show ? 'Hide' : 'Show';
+        icon.classList.toggle('bi-eye', !show);
+        icon.classList.toggle('bi-eye-slash', show);
+    });
+    document.getElementById('signinSubmit').disabled = false;
+})();
+</script></body>
+</html>

@@ -1,0 +1,24 @@
+const fs = require('fs');
+const read = p => fs.readFileSync(p+'.html','utf8');
+const write = (p,s) => fs.writeFileSync(p+'.html',s);
+const home = read('index');
+const nav = home.slice(home.indexOf('<!-- Shared navigation:'),home.indexOf('<main'));
+let s=read('login');
+s=s.replace(/<body[^>]*>/,`<body>${nav}`);
+s=s.replace(/<main[^>]*>/,`<main id="main-content" tabindex="-1" class="login-stage"><div class="container"><div class="row g-5 align-items-center"><div class="col-lg-6"><span class="eyebrow">TECH POINT WORKSPACE</span><h1>A clearer view of your work.</h1><p class="lead">A considered interface for the people behind every project.</p><div class="notice">University demonstration. Authentication is not connected. Do not enter real account credentials.</div><a class="text-link d-inline-block mt-4" href="dashboard.html">Explore the public demo dashboard ↗</a></div><div class="col-lg-6 d-flex justify-content-center">`);
+s=s.replace(/<\/div><\/div><\/div><\/main>/,'</div></div></div></main>');
+s=s.replace('class="needs-validation" novalidate class="needs-validation" novalidate','class="needs-validation" novalidate');
+s=s.replace('<h1 class="login-title">Tech Point</h1>','<h2 class="login-title">Admin Login</h2>').replace('<p class="text-muted mb-0">Admin Login</p>','<p class="text-muted mb-0">Check the form · explore the interface</p>');
+s=s.replace('placeholder="admin@techpoint.com"','placeholder="you@example.com"');
+write('login',s);
+s=home.replace(/<script>\s*const contactForm[\s\S]*?<\/script>/,'');
+s=s.replace('</form>','<p data-form-feedback class="form-feedback mt-3" role="status" aria-live="polite"></p></form>');
+s=s.replace('id="contactName"','id="contactName" autocomplete="name" minlength="2"').replace('id="contactEmail"','id="contactEmail" autocomplete="email"');
+write('index',s);
+let data=fs.readFileSync('content-data.js','utf8').replace('const techPointContent =','window.techPointContent =');
+// The original generator names the shared object content; expose one documented browser API.
+data=data.replace('const content =','window.techPointContent =');
+fs.writeFileSync('content-data.js',data);
+s=read('dashboard').replace(/>\s*Edit\s*<\/button>/g,'>Edit info (demo)</button>');
+s=s.replace('<table class="table table-hover align-middle project-table">','<table class="table table-hover align-middle project-table"><caption>Four fictional recent projects. Actions show demonstration information only.</caption>');
+write('dashboard',s);
