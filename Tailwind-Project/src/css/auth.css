@@ -1,0 +1,31 @@
+﻿@reference "../style.css";
+
+@layer components {
+  .auth-page { @apply min-h-dvh bg-cream font-sans text-ink antialiased; }
+  .auth-shell { @apply mx-auto grid min-h-dvh max-w-[100rem] lg:grid-cols-[1.08fr_.92fr]; }
+  .auth-content { @apply flex min-w-0 flex-col px-5 pb-6 sm:px-9 lg:px-13; }
+  .auth-header { @apply flex flex-wrap items-center justify-between gap-2 border-b border-berry/12 py-3; }
+  .auth-brand { @apply inline-flex items-center gap-1.5 font-display text-2xl text-berry sm:text-[1.75rem]; }
+  .auth-card { @apply mx-auto mt-8 w-full max-w-lg rounded-panel border border-berry/15 bg-white p-5 shadow-sm shadow-berry/5 sm:my-9 sm:p-7 lg:mt-10 lg:mb-0; }
+  .auth-card h1 { @apply mt-2 font-display text-[clamp(2.25rem,5vw,3.6rem)] leading-[1.02] tracking-[-.045em]; }
+  .auth-kicker { @apply text-xs font-semibold tracking-[.16em] text-berry uppercase; }
+  .auth-intro { @apply mt-3 leading-relaxed text-ink/80; }
+  .auth-form { @apply mt-6 grid gap-3.5; }
+  .auth-field { @apply grid min-w-0 gap-1.5 text-sm font-semibold; }
+  .auth-field input { @apply min-h-11 w-full min-w-0 rounded-xl border border-field-border bg-cream/65 px-3 text-base font-normal placeholder:text-ink/70; }
+  .auth-field input[aria-invalid="true"] { @apply border-berry bg-soft-pink/25; }
+  .auth-password { @apply relative; }
+  .auth-password input { @apply pr-17; }
+  .auth-password button { @apply absolute inset-y-1 right-1 min-w-14 rounded-lg px-2 text-sm text-berry hover:bg-soft-pink/40; }
+  .auth-link { @apply text-sm font-semibold text-berry underline decoration-berry/40 underline-offset-4 hover:decoration-berry; }
+  .auth-primary { @apply min-h-11 rounded-full border border-berry bg-berry px-4 py-2 text-sm font-semibold text-white hover:border-ink hover:bg-ink disabled:opacity-60 motion-safe:transition-colors; }
+  .auth-note { @apply mt-4 space-y-1.5 rounded-xl border border-berry/10 bg-soft-pink/30 p-3 text-sm leading-relaxed; }
+  .auth-switch { @apply mt-5 text-sm; }
+  .auth-disclosure { @apply mx-auto mt-4 w-full max-w-lg text-xs leading-relaxed text-ink/75; }
+  .auth-error { @apply text-sm font-semibold text-berry empty:hidden; }
+  .auth-editorial { @apply hidden p-4 lg:block; }
+  .auth-art { @apply sticky top-4 isolate flex min-h-[min(46rem,calc(100dvh-2rem))] items-end overflow-hidden rounded-panel bg-berry p-7 text-white lg:p-9; }
+  .auth-art img { @apply absolute inset-0 -z-20 size-full object-cover; }
+  .auth-art::after { content: ""; @apply absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/20 to-transparent; }
+  .auth-art-copy { @apply max-w-sm; }
+}

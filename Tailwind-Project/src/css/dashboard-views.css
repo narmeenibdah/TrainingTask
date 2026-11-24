@@ -1,0 +1,109 @@
+﻿@reference "../style.css";
+
+@layer components {
+  .dash-catalog {
+    @apply grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4;
+  }
+
+  .dash-service,
+  .dash-product {
+    box-shadow: 0 2px 9px var(--dash-shadow);
+    @apply motion-safe:transition hover:border-dash-accent motion-safe:hover:-translate-y-0.5;
+  }
+
+  .dash-product {
+    @apply flex min-w-0 flex-col overflow-hidden;
+  }
+
+  .dash-inventory-summary {
+    @apply flex flex-wrap items-center gap-2 text-sm text-dash-muted;
+  }
+
+  .dash-calendar {
+    @apply grid grid-cols-7 gap-0.5 sm:gap-1.5;
+  }
+
+  .dash-calendar-label {
+    @apply px-0.5 py-1 text-center text-[.65rem] font-semibold text-dash-muted sm:text-sm;
+  }
+
+  .dash-calendar-day {
+    @apply flex min-h-12 min-w-0 flex-col items-center justify-between gap-0.5 rounded-md border border-dash-line bg-dash-surface p-0.5 text-xs font-semibold hover:border-dash-accent sm:min-h-16 sm:items-start sm:p-2 sm:text-sm;
+  }
+
+  .dash-calendar-day[aria-pressed="true"] {
+    @apply border-dash-accent bg-dash-soft text-dash-accent;
+  }
+
+  .dash-calendar-day:disabled {
+    @apply opacity-45;
+  }
+
+  .dash-calendar-day small {
+    @apply rounded-full bg-dash-soft px-1.5 text-[.65rem] text-dash-accent sm:text-xs;
+  }
+
+  .dash-activity {
+    @apply grid gap-2 text-sm;
+  }
+
+  .dash-activity li {
+    @apply flex items-center gap-2.5 border-b border-dash-line pb-2 last:border-0;
+  }
+}
+
+@media print {
+  .dashboard[data-page="reports"] {
+    color: black;
+    background: white;
+    --dash-text: black;
+    --dash-muted: #333;
+    --dash-line: #bbb;
+    --dash-soft: #eee;
+    --dash-surface: white;
+    --dash-accent: black;
+  }
+
+  .dashboard[data-page="reports"] :is(.dash-sidebar, .dash-top, .dash-breadcrumb, .dash-page-heading, #dashboard-controls, .dash-footer, .dash-toast, .dash-skip, .dash-table-hint) {
+    display: none;
+  }
+
+  .dashboard[data-page="reports"] :is(.dash-shell, .dash-main, .dash-print-report, .dash-table-scroll) {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dashboard[data-page="reports"] .dash-table :is(th, td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard[data-page="reports"] .dash-table tr {
+    break-inside: avoid;
+  }
+}
+
+@layer components {
+  .dash-preference {
+    @apply flex cursor-pointer items-center justify-between gap-4 py-3;
+  }
+
+  .dash-profile-avatar .dash-avatar {
+    @apply size-14 text-lg;
+  }
+
+  .dash-field input[aria-invalid="true"] {
+    @apply border-dash-accent;
+  }
+
+  .dashboard[data-page="services"] .dash-service {
+    background: linear-gradient(145deg, var(--dash-surface) 72%, var(--dash-warm));
+  }
+
+  .dashboard[data-page="orders"] .dash-stat,
+  .dashboard[data-page="customers"] .dash-stat {
+    border-top-color: var(--dash-chart);
+  }
+}

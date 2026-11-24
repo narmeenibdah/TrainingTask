@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | GlowSpace</title>
+  <link rel="icon" href="../src/assets/images/brand/glowspace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/style.css">
+  <link rel="stylesheet" href="../src/css/auth.css">
+  <script type="module" src="../src/js/account/register.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-content" aria-labelledby="register-title">
+      <header class="auth-header"></header>
+      <div class="auth-card">
+        <p class="auth-kicker">Customer account</p>
+        <h1 id="register-title">Make it yours.</h1>
+        <p class="auth-intro" id="plan-note">Create a free customer demo account to book treatments and explore the shop.</p>
+        <form id="register-form" class="auth-form" aria-describedby="register-note">
+          <label class="auth-field">Fictional name<input name="name" required maxlength="60" autocomplete="off" placeholder="Jasmine Lane"></label>
+          <label class="auth-field">Email<input name="email" type="email" required maxlength="120" autocomplete="off"></label>
+          <div class="auth-field">
+            <label for="register-password">Practice password</label>
+            <div class="auth-password"><input id="register-password" data-field="password" type="password" required minlength="8" maxlength="100" autocomplete="off" aria-describedby="register-note"><button type="button" aria-controls="register-password" aria-label="Show or hide practice password" aria-pressed="false" data-password-toggle>Show</button></div>
+          </div>
+          <div class="auth-field">
+            <label for="register-confirmation">Confirm practice password</label>
+            <div class="auth-password"><input id="register-confirmation" data-field="confirmation" type="password" required minlength="8" maxlength="100" autocomplete="off"><button type="button" aria-controls="register-confirmation" aria-label="Show or hide password confirmation" aria-pressed="false" data-password-toggle>Show</button></div>
+          </div>
+          <p id="register-note" class="text-sm leading-relaxed text-ink/75">Use a fictional address on a reserved example domain and a unique practice password of at least 8 characters.</p>
+          <p id="register-error" class="auth-error" role="alert" data-form-error></p>
+          <button class="auth-primary" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a class="auth-link" href="./login.html">Log in</a></p>
+      </div>
+    </section>
+    <aside class="auth-editorial"></aside>
+  </main>
+</body>
+</html>

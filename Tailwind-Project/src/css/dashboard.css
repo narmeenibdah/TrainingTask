@@ -1,0 +1,475 @@
+@reference "../style.css";
+
+@layer components {
+  .dashboard {
+    --dash-bg: var(--color-cream);
+    --dash-surface: var(--color-white);
+    --dash-line: #e7dade;
+    --dash-field-border: var(--color-field-border);
+    --dash-text: var(--color-ink);
+    --dash-muted: #69575f;
+    --dash-accent: var(--color-berry);
+    --dash-soft: #f6e7eb;
+    --dash-side: #fcf5f5;
+    --dash-warm: #f7e8ed;
+    --dash-shadow: #713d5210;
+    --dash-primary: var(--color-berry);
+    --dash-primary-ink: white;
+    --dash-good: #225448;
+    --dash-good-bg: #e1f2ea;
+    --dash-warning: #714510;
+    --dash-warning-bg: #fff1d8;
+    --dash-danger: #892f47;
+    --dash-danger-bg: #fae5ea;
+    --dash-chart: var(--color-dusty-rose);
+    --dash-sidebar-width: 15.25rem;
+    @apply min-h-dvh bg-dash-bg font-sans text-dash-text antialiased;
+  }
+
+  [data-dashboard-theme="dark"] .dashboard {
+    color-scheme: dark;
+    --dash-bg: #211920;
+    --dash-surface: #2c222a;
+    --dash-line: #4b3b46;
+    --dash-field-border: #987b91;
+    --dash-text: #fcf0f4;
+    --dash-muted: #d0b9c4;
+    --dash-accent: #f0b8cd;
+    --dash-soft: #432e3a;
+    --dash-side: #281e25;
+    --dash-warm: #382731;
+    --dash-shadow: #160d1540;
+    --dash-primary: #efb6cb;
+    --dash-primary-ink: #38232f;
+    --dash-good: #b8ead8;
+    --dash-good-bg: #25443c;
+    --dash-warning: #f6d299;
+    --dash-warning-bg: #49381f;
+    --dash-danger: #ffc5d2;
+    --dash-danger-bg: #542c3b;
+    --dash-chart: #cf8da7;
+  }
+
+  .dashboard :focus-visible {
+    outline-color: var(--dash-accent);
+  }
+
+  .dash-collapsed {
+    --dash-sidebar-width: 5rem;
+  }
+
+  .dash-skip {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-dash-surface focus:p-3;
+  }
+
+  .dash-sidebar {
+    width: var(--dash-sidebar-width);
+    background: linear-gradient(170deg, var(--dash-side), var(--dash-bg));
+    @apply fixed inset-y-0 left-0 z-30 hidden min-h-0 flex-col overflow-auto border-r border-dash-line lg:flex;
+  }
+
+  .dash-shell {
+    @apply min-w-0;
+  }
+
+  @media (width >= 64rem) {
+    .dash-shell {
+      margin-left: var(--dash-sidebar-width);
+    }
+  }
+
+  .dash-side-brand {
+    @apply px-4 pt-4 pb-3.5;
+  }
+
+  .dash-brand {
+    @apply flex w-fit shrink-0 items-center gap-2 font-display text-2xl leading-none tracking-tight text-dash-accent;
+  }
+
+  .dash-workspace {
+    @apply mx-3 mb-4 flex items-center gap-2.5 overflow-hidden rounded-xl border border-dash-line bg-dash-surface p-2 whitespace-nowrap;
+  }
+
+  .dash-workspace strong,
+  .dash-popover summary strong {
+    @apply block text-sm font-semibold;
+  }
+
+  .dash-workspace small,
+  .dash-popover summary small {
+    @apply block text-xs text-dash-muted;
+  }
+
+  .dash-workspace-mark {
+    @apply grid size-9 shrink-0 place-items-center rounded-lg bg-dash-soft font-display text-xl text-dash-accent;
+  }
+
+  .dash-nav {
+    @apply flex flex-col gap-0.5 px-3 pb-4;
+  }
+
+  .dash-nav-label {
+    @apply px-3 pb-1.5 text-[.68rem] font-semibold tracking-[.14em] text-dash-muted uppercase;
+  }
+
+  .dash-nav :is(a, button),
+  .dash-return {
+    @apply flex min-h-9 items-center gap-2.5 rounded-lg px-3 text-left text-sm font-medium whitespace-nowrap text-dash-muted hover:bg-dash-soft hover:text-dash-accent motion-safe:transition-colors;
+  }
+
+  .dash-nav [aria-current="page"] {
+    @apply bg-dash-soft font-semibold text-dash-accent;
+    box-shadow: inset 3px 0 var(--dash-accent);
+  }
+
+  .dash-side-bottom {
+    @apply mt-auto border-t border-dash-line p-3;
+  }
+
+  .dash-collapsed .dash-sidebar :is(.dash-brand > span, .dash-workspace > span:last-child, .dash-nav-label, .dash-nav a > span, .dash-nav button > span, .dash-return > span) {
+    @apply sr-only;
+  }
+
+  .dash-collapsed .dash-sidebar :is(.dash-nav a, .dash-nav button, .dash-return, .dash-workspace) {
+    @apply justify-center px-0;
+  }
+
+  .dash-collapsed .dash-sidebar .dash-side-brand {
+    @apply flex justify-center px-0;
+  }
+
+  .dash-top {
+    @apply sticky top-0 z-20 flex min-h-14 items-center justify-between gap-2 border-b border-dash-line bg-dash-surface/95 px-3 backdrop-blur sm:gap-4 sm:px-6 lg:px-8;
+  }
+
+  .dash-top-button {
+    @apply inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg px-2 text-left text-dash-text hover:bg-dash-soft hover:text-dash-accent motion-safe:transition-colors;
+  }
+
+  .dash-search-button {
+    @apply flex min-h-10 items-center justify-center gap-2 rounded-lg border border-dash-line bg-dash-bg px-3 text-sm text-dash-muted hover:border-dash-accent sm:min-w-44 sm:justify-start lg:min-w-60;
+  }
+
+  .dash-search-button kbd {
+    @apply ml-auto rounded-sm border border-dash-line bg-dash-surface px-1.5 text-xs;
+  }
+
+  .dash-popover {
+    @apply relative;
+  }
+
+  .dash-popover summary {
+    @apply cursor-pointer list-none;
+  }
+
+  .dash-popover summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dash-popover-card {
+    @apply absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-3rem)] space-y-2 rounded-xl border border-dash-line bg-dash-surface p-4 shadow-md;
+  }
+
+  .dash-main {
+    @apply mx-auto w-full max-w-[100rem] px-3 pt-4 sm:px-6 sm:pt-5 lg:px-8;
+  }
+
+  .dash-breadcrumb {
+    @apply mb-4 flex items-center gap-2 text-xs text-dash-muted sm:text-sm;
+  }
+
+  .dash-breadcrumb a:hover,
+  .dash-text-link:hover {
+    @apply underline underline-offset-4;
+  }
+
+  .dash-page-heading {
+    @apply mb-4 flex flex-wrap items-end justify-between gap-3 rounded-xl py-1.5 sm:mb-5;
+  }
+
+  .dash-page-heading h1 {
+    @apply mt-1 mb-1 text-[clamp(1.75rem,3.2vw,2.45rem)] leading-tight font-semibold tracking-tight;
+  }
+
+  .dash-welcome {
+    background: linear-gradient(120deg, var(--dash-soft), var(--dash-surface));
+    @apply border border-dash-line px-4 py-4 sm:px-6 sm:py-5;
+  }
+
+  .dash-welcome h1 {
+    @apply font-display font-normal sm:text-[2.65rem] break-words;
+  }
+
+  .dash-kicker {
+    @apply text-xs font-semibold tracking-[.12em] text-dash-accent uppercase;
+  }
+
+  .dash-muted {
+    @apply text-dash-muted;
+  }
+
+  .dash-results {
+    @apply grid min-w-0 gap-4;
+  }
+
+  .dash-toolbar {
+    @apply mb-3 flex flex-wrap items-end gap-2.5 rounded-xl border border-dash-line bg-dash-surface p-2.5 sm:px-3 sm:py-2.5;
+  }
+
+  .dash-toolbar > .dash-field {
+    @apply w-full sm:w-auto;
+  }
+
+  .dash-toolbar > .dash-filter-search {
+    @apply min-w-36 grow sm:max-w-72;
+  }
+
+  @media (width < 40rem) {
+    .dash-toolbar:not(.analytics-toolbar) {
+      @apply grid grid-cols-2 gap-x-2.5;
+    }
+
+    .dash-toolbar > :is(.dash-filter-search, div),
+    .dash-toolbar > .dash-field:nth-child(2):last-child,
+    #report-controls > .dash-field:first-child {
+      @apply col-span-2;
+    }
+  }
+
+  .dash-field {
+    @apply grid min-w-0 gap-1.5 text-sm font-medium;
+  }
+
+  .dash-field :is(input, select) {
+    border-color: var(--dash-field-border);
+    @apply h-10 w-full min-w-0 rounded-lg border bg-dash-bg px-2.5 text-sm font-normal text-dash-text placeholder:text-dash-muted;
+  }
+
+  .dash-button {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-dash-line bg-dash-surface px-2.5 py-1.5 text-center text-sm font-semibold text-dash-text hover:border-dash-accent hover:text-dash-accent motion-safe:transition-colors;
+  }
+
+  .dash-button[aria-pressed="true"] {
+    @apply border-dash-accent bg-dash-soft text-dash-accent;
+  }
+
+  .dash-button:disabled {
+    @apply opacity-50;
+  }
+
+  .dash-primary,
+  .dash-primary:hover {
+    color: var(--dash-primary-ink);
+    background: var(--dash-primary);
+    border-color: var(--dash-primary);
+    @apply px-3.5;
+  }
+
+  .dash-primary:hover {
+    filter: brightness(.91);
+  }
+
+  .dash-danger,
+  .dash-danger:hover {
+    color: var(--dash-danger);
+    background-color: var(--dash-danger-bg);
+    border-color: var(--dash-danger);
+  }
+
+  .dash-delete {
+    color: var(--dash-danger);
+  }
+
+  .dash-icon-tile,
+  .dash-avatar {
+    @apply inline-grid size-9 shrink-0 place-items-center rounded-lg bg-dash-soft text-dash-accent;
+  }
+
+  .dash-avatar {
+    @apply rounded-full text-xs font-semibold;
+  }
+
+  .dash-text-link {
+    @apply text-sm font-semibold text-dash-accent;
+  }
+
+  .dash-panel,
+  .dash-stat,
+  .dash-product {
+    @apply rounded-xl border border-dash-line bg-dash-surface;
+  }
+
+  .dash-panel {
+    box-shadow: 0 2px 9px var(--dash-shadow);
+    @apply min-w-0 p-3 sm:p-4;
+  }
+
+  .dash-panel-head {
+    @apply mb-3 flex min-w-0 items-center justify-between gap-2;
+  }
+
+  .dash-panel-head h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .dash-stats {
+    @apply grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:gap-3;
+  }
+
+  .dash-stat {
+    background: linear-gradient(155deg, var(--dash-surface) 48%, var(--dash-warm));
+    @apply min-w-0 p-3 sm:p-3.5;
+  }
+
+  .dash-stat dt {
+    @apply flex items-center gap-2 text-xs font-medium text-dash-muted sm:text-sm;
+  }
+
+  .dash-stat dd {
+    @apply mt-2 text-xl font-semibold tracking-tight break-words sm:text-2xl;
+  }
+
+  .dash-overview-grid {
+    @apply grid min-w-0 gap-4 xl:grid-cols-2;
+  }
+
+  .dash-badge {
+    @apply inline-flex w-fit items-center rounded-full bg-dash-soft px-2 py-1 text-xs font-semibold whitespace-nowrap text-dash-accent;
+  }
+
+  .dash-badge.good { color: var(--dash-good); background-color: var(--dash-good-bg); }
+  .dash-badge.warn { color: var(--dash-warning); background-color: var(--dash-warning-bg); }
+  .dash-badge.danger { color: var(--dash-danger); background-color: var(--dash-danger-bg); }
+
+  .dash-table-scroll {
+    @apply max-w-full overflow-x-auto rounded-lg border border-dash-line;
+  }
+
+  .dash-table-hint:not([hidden]) {
+    @apply mb-2 flex items-center gap-1 text-xs font-medium text-dash-accent;
+  }
+
+  .dash-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .dash-table thead {
+    @apply bg-dash-soft text-dash-muted;
+  }
+
+  .dash-table th,
+  .dash-table td {
+    @apply px-2.5 py-2 whitespace-nowrap sm:px-3;
+  }
+
+  .dash-table th {
+    @apply text-xs font-semibold;
+  }
+
+  .dash-table td {
+    @apply border-t border-dash-line;
+  }
+
+  .dash-table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--dash-bg) 42%, var(--dash-surface));
+  }
+
+  .dash-table tbody tr:hover {
+    @apply bg-dash-bg;
+  }
+
+  .dash-pagination {
+    @apply mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-dash-muted;
+  }
+
+  .dash-empty {
+    @apply rounded-lg border border-dashed border-dash-line p-5 text-sm text-dash-muted;
+  }
+  .dash-footer {
+    @apply py-5 text-xs text-dash-muted;
+  }
+
+  .dash-dialog,
+  .dash-drawer {
+    @apply border border-dash-line bg-dash-surface text-dash-text backdrop:bg-ink/55;
+  }
+
+  .dash-dialog {
+    @apply m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-xl overflow-auto rounded-panel shadow-xl;
+  }
+
+  .dash-dialog-wide {
+    @apply max-w-3xl;
+  }
+
+  .dash-drawer {
+    @apply inset-y-0 right-auto left-0 m-0 h-dvh max-h-dvh w-72 max-w-[calc(100%-2rem)] overflow-auto;
+  }
+
+  .dash-drawer[open] {
+    @apply flex flex-col;
+  }
+
+  .dash-dialog-header,
+  .dash-dialog-footer {
+    @apply flex items-center justify-between gap-2 px-3 py-2 sm:px-5;
+  }
+
+  .dash-dialog-header {
+    @apply sticky top-0 z-10 border-b border-dash-line bg-dash-surface;
+  }
+
+  .dash-dialog-header h2 {
+    @apply text-xl leading-tight font-semibold;
+  }
+
+  .dash-dialog-body {
+    @apply px-3 py-4 sm:px-5;
+  }
+
+  .dash-dialog-footer {
+    @apply justify-end border-t border-dash-line;
+  }
+
+  .dash-form-grid,
+  .dash-detail-list {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+
+  .dash-detail-list > div {
+    @apply rounded-lg bg-dash-bg p-2.5;
+  }
+
+  .dash-detail-list dt {
+    @apply text-sm text-dash-muted;
+  }
+
+  .dash-detail-list dd {
+    @apply mt-1 font-semibold;
+  }
+
+  .dash-error {
+    color: var(--dash-danger);
+    @apply text-sm;
+  }
+
+  .dash-error:empty {
+    @apply hidden;
+  }
+
+  .dash-search-results a {
+    @apply flex items-center gap-2 rounded-lg p-2 text-sm hover:bg-dash-soft;
+  }
+
+  .dash-search-results a small {
+    @apply ml-auto;
+  }
+
+  .dash-toast {
+    @apply pointer-events-none fixed right-3 bottom-3 z-40 max-w-[calc(100%-1.5rem)] rounded-xl border border-dash-line bg-dash-surface p-3 text-sm font-semibold text-dash-accent opacity-0 shadow-md motion-safe:transition-opacity;
+  }
+
+  .dash-toast.is-visible {
+    @apply opacity-100;
+  }
+}

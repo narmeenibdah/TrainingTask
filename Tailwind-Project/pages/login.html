@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | GlowSpace</title>
+  <link rel="icon" href="../src/assets/images/brand/glowspace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/style.css">
+  <link rel="stylesheet" href="../src/css/auth.css">
+  <script type="module" src="../src/js/account/login.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-content" aria-labelledby="login-title">
+      <header class="auth-header"></header>
+      <div class="auth-card">
+        <h1 id="login-title">Welcome back.</h1>
+        <p class="auth-intro">Log in to your GlowSpace account.</p>
+        <form id="login-form" class="auth-form">
+          <label class="auth-field">Email<input name="email" type="email" required maxlength="120" autocomplete="username"></label>
+          <div class="auth-field">
+            <label for="login-password">Password</label>
+            <div class="auth-password"><input id="login-password" data-field="password" type="password" required maxlength="100" autocomplete="off"><button type="button" aria-controls="login-password" aria-label="Show or hide password" aria-pressed="false" data-password-toggle>Show</button></div>
+          </div>
+          <div class="flex justify-end"><a class="auth-link" href="./forgot-password.html">Forgot password?</a></div>
+          <p id="login-error" class="auth-error" role="alert" data-form-error></p>
+          <button class="auth-primary" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">New to GlowSpace? <a class="auth-link" href="./register.html">Create an account</a></p>
+      </div>
+    </section>
+    <aside class="auth-editorial"></aside>
+  </main>
+</body>
+</html>

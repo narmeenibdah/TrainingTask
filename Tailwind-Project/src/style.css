@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F9F4F0;
+  --color-soft-pink: #EBC9D2;
+  --color-dusty-rose: #B76E86;
+  --color-berry: #713D52;
+  --color-ink: #30252B;
+  --color-white: #FFFFFF;
+
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, "Segoe UI", sans-serif;
+
+  --radius-panel: 1.5rem;
+}
+
+@theme static {
+  --color-field-border: #9f818e;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 4px;
+  }
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@theme inline {
+  --color-dash-bg: var(--dash-bg);
+  --color-dash-surface: var(--dash-surface);
+  --color-dash-line: var(--dash-line);
+  --color-dash-text: var(--dash-text);
+  --color-dash-muted: var(--dash-muted);
+  --color-dash-accent: var(--dash-accent);
+  --color-dash-soft: var(--dash-soft);
+}
+
+@layer components {
+  .dash-icon {
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

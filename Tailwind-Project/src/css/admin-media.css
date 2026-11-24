@@ -1,0 +1,10 @@
+﻿@reference "../style.css";
+
+@layer components {
+  .dash-media { @apply min-w-0 rounded-xl border border-dash-line p-3; }
+  .dash-media-layout { @apply grid min-w-0 gap-3 sm:grid-cols-[.8fr_1.2fr]; }
+  .dash-media-image { @apply aspect-[4/3] w-full rounded-lg bg-dash-soft object-cover; }
+  .dash-media-drop { @apply grid min-w-0 cursor-pointer gap-2 rounded-lg border border-dashed border-dash-accent bg-dash-bg p-2 text-sm; }
+  .dash-media-drop input { @apply w-full min-w-0 text-xs; }
+  .dash-media-drop.is-dragging { @apply bg-dash-soft; }
+}

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GlowSpace brings appointments, client care, inventory, and reporting together for salons, spas, and skincare studios.">
+    <meta name="theme-color" content="#F9F4F0">
+    <title>GlowSpace | Beauty Business Management</title>
+    <link rel="icon" href="/src/assets/images/brand/glowspace.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/css/marketing.css">
+    <script type="module" src="/src/js/marketing.js"></script>
+  </head>
+  <body class="bg-cream font-sans text-ink antialiased selection:bg-soft-pink selection:text-ink">
+    <svg class="hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="flower" viewBox="0 0 48 48"><path d="M24 24C8 20 13 5 24 14c11-9 16 6 0 10Zm0 0c9-14 22-5 11 3 4 14-13 13-11-3Zm0 0c2 16-15 17-11 3-11-8 2-17 11-3Z"/><circle cx="24" cy="24" r="2"/></symbol>
+      <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h2"/></symbol>
+      <symbol id="clients" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-16a3 3 0 1 1 0 6m2 4a4 4 0 0 1 3 4v2"/></symbol>
+      <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7 5l9 4"/></symbol>
+      <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 1 1 6 0v4"/></symbol>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16l4-5 3 2 5-6m-4 0h4v4"/></symbol>
+      <symbol id="bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-4V9a5 5 0 1 0-10 0v4l-2 4Zm5 3a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v6m0-9h.01M12 16v-6m0 3a2 2 0 1 1 4 0v3"/></symbol>
+    </svg>
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+    <header id="site-header" class="sticky top-0 z-30 border-b border-berry/12 bg-cream/95 backdrop-blur-md">
+      <div class="wrap relative flex min-h-18 items-center justify-between gap-2 lg:gap-4">
+        <a href="#home" class="brand flex shrink-0 items-center gap-1 text-berry"><svg class="icon size-10" aria-hidden="true"><use href="#flower"/></svg><span class="font-display text-[1.75rem] tracking-tight">GlowSpace</span></a>
+        <button id="menu-toggle" type="button" class="btn btn-outline px-3 lg:hidden" aria-expanded="false" aria-controls="site-menu">Menu <svg class="icon size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div id="site-menu" data-open="false" class="site-menu">
+          <nav aria-label="Main navigation">
+            <ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-3.5">
+              <li><a class="nav-link" href="#home" aria-current="location">Home</a></li>
+              <li><a class="nav-link" href="#features">Features</a></li>
+              <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+              <li><a class="nav-link" href="#pricing">Pricing</a></li>
+              <li><a class="nav-link" href="#about">About</a></li>
+            </ul>
+          </nav>
+          <div class="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:whitespace-nowrap">
+            <a class="btn btn-outline" href="./pages/login.html" data-guest-nav>Log In</a>
+            <a class="btn btn-primary" href="./pages/register.html" data-guest-nav>Get Started</a>
+            <a class="btn btn-primary" href="./pages/customer/index.html" id="homepage-account" hidden>My Account</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="home" aria-labelledby="hero-title" class="wrap grid items-center gap-10 pt-9 pb-12 sm:pt-12 lg:grid-cols-[1fr_1.06fr] lg:gap-12 lg:pt-12 lg:pb-15">
+        <div>
+          <p class="eyebrow flex items-center gap-2"><svg class="icon size-6" aria-hidden="true"><use href="#flower"/></svg> The beauty business platform</p>
+          <h1 id="hero-title" class="mt-4 max-w-[13ch] font-display text-[clamp(3rem,5.5vw,5.55rem)] leading-[.91] tracking-[-.065em]">Let your beauty business <em class="font-normal text-dusty-rose">bloom.</em></h1>
+          <p class="copy mt-6 max-w-md text-lg">Bring bookings, client care, retail, and reporting into one workspace built for salons, spas, and skincare studios.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="./pages/register.html">Start free trial</a>
+            <a class="btn btn-outline" href="#features">Explore features</a>
+          </div>
+          <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/80">
+            <li class="flex items-center gap-1.5"><svg class="icon size-4 text-berry" aria-hidden="true"><use href="#check"/></svg> For solo pros and teams</li>
+            <li class="flex items-center gap-1.5"><svg class="icon size-4 text-berry" aria-hidden="true"><use href="#check"/></svg> Bookings and retail together</li>
+          </ul>
+        </div>
+
+        <figure class="relative min-w-0 pb-7 pl-2 sm:pl-10 lg:pl-7">
+          <div class="absolute top-3 right-3 bottom-12 left-0 rounded-t-[48%] border border-dusty-rose/55 sm:left-6 lg:left-3" aria-hidden="true"></div>
+          <img class="relative aspect-[1.14/1] lg:max-h-[32rem] w-full rounded-t-[48%] rounded-b-2xl bg-soft-pink object-cover object-[55%_center]" src="/src/assets/images/marketing/facial.jpg" alt="An esthetician applies a facial treatment to a client" fetchpriority="high">
+          <div class="absolute top-[48%] right-0 rounded-xl border border-berry/10 bg-white px-3 py-2.5 shadow-lg shadow-ink/10 sm:right-3 sm:px-4">
+            <p class="text-xs font-semibold text-berry">Sample revenue</p>
+            <p class="font-display text-2xl">$4,280</p>
+            <svg viewBox="0 0 90 20" class="mt-1 h-5 w-20 text-berry" aria-hidden="true"><path d="m1 18 15-6 12 3 14-9 12 4 15-6 20-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="absolute bottom-0 left-0 flex max-w-[95%] items-center gap-3 rounded-xl border border-berry/10 bg-white p-3 shadow-lg shadow-ink/10 sm:p-4">
+            <span class="icon-tile !size-10"><svg class="icon size-5" aria-hidden="true"><use href="#calendar"/></svg></span>
+            <div><p class="text-xs font-semibold text-berry">Sample appointment · 10:30 AM</p><p class="text-sm font-semibold">Signature facial</p></div>
+          </div>
+        </figure>
+      </section>
+
+      <section id="features" aria-labelledby="features-title" class="border-y border-berry/10 bg-white">
+        <div class="wrap section-space">
+          <div class="grid items-end gap-4 md:grid-cols-2 md:gap-10">
+            <div><p class="eyebrow">Features</p><h2 id="features-title" class="section-title mt-3 max-w-xl">Everything that keeps your studio running.</h2></div>
+            <p class="copy max-w-md md:justify-self-end">From the first booking to the last sale, your team can find the details it needs in one place.</p>
+          </div>
+          <div class="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="feature"><span class="icon-tile"><svg class="icon size-6" aria-hidden="true"><use href="#calendar"/></svg></span><div><h3>Smart appointment scheduling</h3><p>See availability, schedule treatments, and coordinate your team's calendar in one view.</p></div></article>
+            <article class="feature"><span class="icon-tile"><svg class="icon size-6" aria-hidden="true"><use href="#clients"/></svg></span><div><h3>Customer management</h3><p>Keep client preferences, visit history, and service notes handy for every appointment.</p></div></article>
+            <article class="feature"><span class="icon-tile"><svg class="icon size-6" aria-hidden="true"><use href="#box"/></svg></span><div><h3>Product and inventory management</h3><p>Track stock across your treatment rooms and retail shelves so you know when to reorder.</p></div></article>
+            <article class="feature"><span class="icon-tile"><svg class="icon size-6" aria-hidden="true"><use href="#bag"/></svg></span><div><h3>Sales and orders</h3><p>Keep product orders and service sales together so you can see what clients buy and book.</p></div></article>
+            <article class="feature"><span class="icon-tile"><svg class="icon size-6" aria-hidden="true"><use href="#chart"/></svg></span><div><h3>Business analytics</h3><p>Follow revenue, booking patterns, and popular services to plan what comes next.</p></div></article>
+            <article class="feature"><span class="icon-tile"><svg class="icon size-6" aria-hidden="true"><use href="#bell"/></svg></span><div><h3>Automated reminders</h3><p>Send appointment reminders so clients have their visit details before they arrive.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" aria-labelledby="workflow-title" class="wrap section-space grid items-center gap-6 md:grid-cols-[.9fr_1fr] lg:gap-14">
+        <figure class="relative rounded-panel border border-berry/15 bg-white p-2 shadow-sm shadow-berry/5 md:order-first">
+          <img class="aspect-[5/3] w-full rounded-2xl bg-soft-pink object-cover object-[50%_42%] md:aspect-[1.2] lg:aspect-[1.45]" src="/src/assets/images/marketing/studio.jpg" alt="A beauty professional working with a client in a treatment room" loading="lazy">
+          <span aria-hidden="true" class="absolute right-5 bottom-5 grid size-12 place-items-center rounded-full bg-cream text-berry"><svg class="icon size-10"><use href="#flower"/></svg></span>
+        </figure>
+        <div class="row-start-1 md:col-start-2">
+          <p class="eyebrow">How it works</p>
+          <h2 id="workflow-title" class="section-title mt-3">Set up your studio in three steps.</h2>
+          <ol class="workflow mt-5 space-y-2.5">
+            <li><span aria-hidden="true">01</span><div><h3>Create your GlowSpace account</h3><p>Set up your business profile and choose the plan that suits your studio.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><h3>Organize your beauty business</h3><p>Add your services, connect your team, and set your availability.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><h3>Manage and grow your business</h3><p>Run your daily schedule and use booking and sales trends to decide where to grow.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="preview" aria-labelledby="preview-title" class="bg-linear-to-br from-berry via-berry to-ink text-white">
+        <div class="wrap section-space grid items-center gap-6 lg:grid-cols-[.68fr_1.32fr] lg:gap-9">
+          <div class="max-w-sm">
+            <p class="eyebrow !text-soft-pink">Platform preview</p><h2 class="section-title mt-3" id="preview-title">See your studio at a glance.</h2>
+            <p class="mt-4 leading-relaxed text-white/90">Check the day's schedule alongside revenue and booking trends in a single overview.</p>
+            <a class="btn btn-light mt-5" href="./pages/register.html">Create a customer account</a>
+          </div>
+          <figure class="min-w-0 rounded-panel border border-white/55 bg-cream p-3 text-ink shadow-lg shadow-ink/20 sm:p-4">
+            <figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-berry/15 pb-3">
+              <span class="font-display text-2xl text-berry">Studio overview</span><span class="rounded-full bg-soft-pink/70 px-3 py-1 text-xs font-semibold text-berry">Demo data</span>
+            </figcaption>
+            <dl class="grid gap-2 sm:grid-cols-3">
+              <div class="preview-tile"><dt>Revenue this week</dt><dd>$4,280</dd></div>
+              <div class="preview-tile"><dt>Booked appointments</dt><dd>48</dd></div>
+              <div class="preview-tile"><dt>Returning clients</dt><dd>72%</dd></div>
+            </dl>
+            <div class="mt-2 grid min-w-0 gap-2 sm:grid-cols-[.9fr_1.1fr]">
+              <div class="preview-tile">
+                <h3 class="font-display text-xl">Weekly revenue by day</h3>
+                <div class="mt-3 flex h-24 items-end gap-1.5" role="img" aria-label="Revenue from Monday to Sunday: 380, 510, 450, 640, 760, 940, and 600 dollars.">
+                  <div class="bar h-[40%]"></div><div class="bar h-[54%]"></div><div class="bar h-[48%]"></div><div class="bar h-[68%]"></div><div class="bar h-[81%]"></div><div class="bar h-full !bg-berry"></div><div class="bar h-[64%]"></div>
+                </div>
+                <div class="mt-2 grid grid-cols-7 gap-1 text-center text-[.7rem] text-ink/80 sm:text-xs" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+              <div class="preview-tile">
+                <h3 class="font-display text-xl">Today's appointments</h3>
+                <ul class="mt-2 divide-y divide-berry/10 text-sm">
+                  <li class="appointment"><time datetime="10:30">10:30 AM</time><span>Signature facial</span><span>Confirmed</span></li>
+                  <li class="appointment"><time datetime="11:45">11:45 AM</time><span>Brow shaping</span><span>Confirmed</span></li>
+                  <li class="appointment"><time datetime="13:00">1:00 PM</time><span>Skin consultation</span><span>Pending</span></li>
+                </ul>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="pricing" aria-labelledby="pricing-title" class="wrap section-space">
+        <div class="grid items-end gap-4 md:grid-cols-[1fr_auto]">
+          <div class="max-w-xl"><p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title" class="section-title mt-3">Room for your business to grow.</h2>
+          <p class="copy mt-4">Compare plans for independent professionals, growing teams, and multi-location businesses.</p></div>
+          <div><fieldset>
+            <legend class="sr-only">Billing frequency</legend>
+            <div class="inline-flex gap-1 rounded-full border border-berry/15 bg-white p-1">
+              <label class="billing-choice"><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+              <label class="billing-choice"><input type="radio" name="billing" value="yearly"><span>Yearly <small class="ml-1 text-xs">−20%</small></span></label>
+            </div>
+          </fieldset>
+          <p class="mt-3 text-sm text-ink/80">Preview pricing in USD. Demo accounts are free.</p>
+          <p id="billing-status" class="sr-only" role="status"></p></div>
+        </div>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <article class="plan">
+            <h3 class="font-display text-[1.65rem] leading-tight">Starter</h3>
+            <p class="copy mt-2">The daily essentials for independent beauty professionals.</p>
+            <p class="mt-4"><strong class="price" data-monthly="19">$19</strong><span class="text-sm"> / month</span></p>
+            <p class="billing-detail mt-1 text-sm">Billed monthly</p>
+            <ul class="plan-list">
+              <li>One team member and one location</li><li>Appointment scheduling</li><li>Client profiles and visit history</li><li>Email appointment reminders</li>
+            </ul>
+            <a class="btn btn-outline mt-auto w-full" href="./pages/register.html?plan=Starter">Choose Starter</a>
+          </article>
+          <article class="plan plan-recommended">
+            <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-display text-[1.65rem] leading-tight">Professional</h3><span class="rounded-full bg-soft-pink px-3 py-1 text-xs font-semibold text-berry">Recommended</span></div>
+            <p class="mt-2 leading-relaxed text-white/90">For growing studios that manage a team and sell retail products.</p>
+            <p class="mt-4"><strong class="price" data-monthly="49">$49</strong><span class="text-sm"> / month</span></p>
+            <p class="billing-detail mt-1 text-sm">Billed monthly</p>
+            <ul class="plan-list">
+              <li>Everything in Starter</li><li>Up to five team members</li><li>Retail inventory and order tracking</li><li>Revenue and booking reports</li>
+            </ul>
+            <a class="btn btn-light mt-auto w-full" href="./pages/register.html?plan=Professional">Choose Professional</a>
+          </article>
+          <article class="plan">
+            <h3 class="font-display text-[1.65rem] leading-tight">Premium</h3>
+            <p class="copy mt-2">For established businesses running larger teams or several locations.</p>
+            <p class="mt-4"><strong class="price" data-monthly="89">$89</strong><span class="text-sm"> / month</span></p>
+            <p class="billing-detail mt-1 text-sm">Billed monthly</p>
+            <ul class="plan-list">
+              <li>Everything in Professional</li><li>Unlimited team members</li><li>Multi-location management</li><li>Location-level reporting</li>
+            </ul>
+            <a class="btn btn-outline mt-auto w-full" href="./pages/register.html?plan=Premium">Choose Premium</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title" class="border-y border-berry/10 bg-linear-to-br from-soft-pink/45 to-white">
+        <div class="wrap section-space grid items-start gap-5 lg:grid-cols-[.43fr_1fr] lg:gap-8">
+          <div>
+            <div><p class="eyebrow">About GlowSpace</p><h2 id="about-title" class="section-title mt-3">Built around the way you care.</h2></div>
+            <p class="copy mt-3 max-w-md">GlowSpace is designed for beauty professionals who want a clearer picture of their business between appointments.</p>
+          </div>
+          <div class="min-w-0">
+            <p class="mb-3 text-xs font-semibold text-berry">Illustrative testimonials · fictional scenarios</p>
+            <div class="grid gap-2.5 sm:grid-cols-3">
+              <figure class="testimonial"><blockquote>I'd love to see my facial bookings and client notes side by side before everyone arrives.</blockquote><figcaption>Independent esthetician</figcaption></figure>
+              <figure class="testimonial"><blockquote>Knowing which products need replenishing would make the end of my week much easier.</blockquote><figcaption>Salon owner</figcaption></figure>
+              <figure class="testimonial"><blockquote>One view of both locations would help me spot where we have room for more appointments.</blockquote><figcaption>Multi-location spa manager</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title" class="wrap section-space grid gap-5 md:grid-cols-[.63fr_1.37fr] lg:gap-12">
+        <div><p class="eyebrow">FAQ</p><h2 id="faq-title" class="section-title mt-3">Good to know.</h2><p class="copy mt-4 max-w-xs">Answers about the product preview, pricing, and account access.</p></div>
+        <div id="faq-list" class="overflow-hidden rounded-panel border border-berry/15 bg-white shadow-sm shadow-berry/5">
+          <div class="faq">
+            <h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-audience">Who is GlowSpace for?</button></h3>
+            <div class="faq-answer" id="faq-audience" inert><div><p>GlowSpace is designed for salons, spas, skincare centers, and independent beauty professionals who manage appointments, clients, and retail products.</p></div></div>
+          </div>
+          <div class="faq">
+            <h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-subscriptions">How do subscriptions work?</button></h3>
+            <div class="faq-answer" id="faq-subscriptions" inert><div><p>Compare three preview plans in USD. The Yearly option shows the monthly equivalent at a 20% discount and the full annual charge. Demo accounts do not include paid subscriptions.</p></div></div>
+          </div>
+          <div class="faq">
+            <h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-appointments">How will I manage appointments?</button></h3>
+            <div class="faq-answer" id="faq-appointments" inert><div><p>The planned calendar brings service schedules, team availability, and client appointments into one view. The platform preview shows what an appointment list can look like.</p></div></div>
+          </div>
+          <div class="faq">
+            <h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-products">Can I manage products and services together?</button></h3>
+            <div class="faq-answer" id="faq-products" inert><div><p>Yes. The proposed Professional and Premium plans bring service bookings, retail inventory, and orders into the same workspace.</p></div></div>
+          </div>
+          <div class="faq">
+            <h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-locations">Is there a plan for multiple locations?</button></h3>
+            <div class="faq-answer" id="faq-locations" inert><div><p>Premium is designed for businesses with several locations, with location-level reporting and support for larger teams.</p></div></div>
+          </div>
+          <div class="faq">
+            <h3><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-account">Can I sign in or start a trial today?</button></h3>
+            <div class="faq-answer" id="faq-account" inert><div><p>You can create a free customer account or log in with an existing account. The displayed plans are pricing previews.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="final-title" class="wrap pb-8 sm:pb-11">
+        <div class="grid items-center gap-5 rounded-panel border border-berry/15 bg-linear-to-r from-soft-pink/75 to-white px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-[1fr_auto]">
+          <div><h2 id="final-title" class="section-title max-w-2xl">Give your beauty business room to bloom.</h2><p class="copy mt-4">Find the GlowSpace plan that fits how you work.</p></div>
+          <div class="flex flex-wrap gap-3"><a class="btn btn-primary" href="./pages/register.html">Start free trial</a><a class="btn btn-outline" href="#pricing">Compare plans</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-berry/40 bg-linear-to-b from-ink to-[#261a22] text-white">
+      <div class="wrap pt-7 sm:pt-9">
+        <div class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-[1.15fr_.67fr_.67fr_.67fr_1.4fr]">
+          <div class="col-span-2 sm:col-span-3 lg:col-span-1">
+            <a href="#home" class="inline-flex items-center gap-1 text-soft-pink"><svg class="icon size-9" aria-hidden="true"><use href="#flower"/></svg><span class="font-display text-2xl">GlowSpace</span></a>
+            <p class="mt-3 max-w-xs leading-relaxed text-white/75">Business management for salons, spas, and skincare studios.</p>
+            <div class="mt-4 flex gap-2">
+              <button class="social" type="button" data-notice="social" aria-label="Instagram availability"><svg class="icon size-5" aria-hidden="true"><use href="#instagram"/></svg></button>
+              <button class="social" type="button" data-notice="social" aria-label="LinkedIn availability"><svg class="icon size-5" aria-hidden="true"><use href="#linkedin"/></svg></button>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Product"><h2>Product</h2><a href="#features">Features</a><a href="#preview">Platform preview</a><a href="#pricing">Pricing</a></nav>
+          <nav class="footer-links" aria-label="Company"><h2>Company</h2><a href="#about">About</a><a href="#how-it-works">How it works</a></nav>
+          <nav class="footer-links" aria-label="Support"><h2>Support</h2><a href="#faq">FAQs</a><a class="text-left" href="./pages/login.html">Account access</a></nav>
+          <div class="col-span-2 min-w-0 rounded-xl border border-white/15 bg-white/5 p-3 sm:col-span-3 lg:col-span-1">
+            <h2 class="font-semibold">Newsletter</h2>
+            <p id="newsletter-note" class="mt-2 text-sm leading-relaxed text-white/75">Signup opens in a later release.</p>
+            <form id="newsletter" class="mt-3 flex flex-wrap gap-2" aria-describedby="newsletter-note">
+              <label class="sr-only" for="newsletter-email">Email address</label>
+              <input id="newsletter-email" type="email" autocomplete="email" placeholder="Email address" required class="min-h-11 min-w-0 flex-1 rounded-xl border border-white/30 bg-white/5 px-3 text-white placeholder:text-white/75">
+              <button class="btn btn-light" type="submit">Subscribe</button>
+            </form>
+            <p id="newsletter-status" role="status" class="mt-2 text-sm text-soft-pink"></p>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/20 py-4 text-sm text-white/75">
+          <p>© 2026 GlowSpace. All rights reserved.</p>
+          <button type="button" class="underline underline-offset-4 hover:text-white" data-notice="credits">Photography credits</button>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="site-notice" aria-labelledby="notice-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-panel border border-berry/15 bg-cream p-6 text-ink backdrop:bg-ink/55 sm:p-8">
+      <h2 id="notice-title" class="font-display text-3xl text-berry"></h2>
+      <p id="notice-message" class="copy mt-3"></p>
+      <div id="notice-credits" class="copy mt-3 space-y-2" hidden>
+        <p>Facial treatment by <a class="underline underline-offset-4" href="https://www.pexels.com/photo/woman-doing-a-treatment-at-beautician-19242406/">Fall Fall</a>.</p>
+        <p>Treatment room by <a class="underline underline-offset-4" href="https://www.pexels.com/photo/a-woman-having-a-facial-treatment-5659049/">Ivan S</a>.</p>
+        <p>Both photos are used under the <a class="underline underline-offset-4" href="https://www.pexels.com/license/">Pexels license</a>.</p>
+      </div>
+      <form method="dialog" class="mt-6"><button class="btn btn-primary" type="submit" autofocus>Close</button></form>
+    </dialog>
+  </body>
+</html>
