@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>My profile | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="shop-profile">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="shop-heading">
+          <h1>My profile</h1>
+          <p>Manage the contact details used on future orders.</p>
+        </header>
+        <form class="shop-profile">
+          <label>
+            Full name
+            <input name="name" autocomplete="name" maxlength="80" required />
+          </label>
+          <label>
+            Sign-in email
+            <input name="email" type="email" readonly />
+          </label>
+          <label>
+            Phone
+            <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
+          </label>
+          <p class="form-error" role="alert"></p>
+          <button class="button primary" type="submit">Save profile</button>
+        </form>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

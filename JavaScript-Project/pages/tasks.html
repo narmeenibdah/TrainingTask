@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>Task Manager | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="tasks">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="page-heading">
+          <div>
+            <h1>Task Manager</h1>
+            <p>Keep track of day-to-day stock and sales work.</p>
+          </div>
+          <div class="actions"></div>
+        </header>
+        <section class="panel">
+          <form class="filters task-editor" id="task-form">
+            <label>
+              New task
+              <input
+                name="name"
+                type="text"
+                value=""
+                required
+                maxlength="140"
+              />
+            </label>
+            <label>
+              Priority
+              <select name="priority">
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit">
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add task
+            </button>
+            <p class="form-error" role="alert"></p>
+          </form>
+        </section>
+        <section class="panel">
+          <form class="filters" id="task-filters">
+            <label class="search-control">
+              <span class="sr-only">Search</span>
+              <svg
+                aria-hidden="true"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m15 15 5 5" />
+              </svg>
+              <input type="search" name="query" placeholder="Search tasks…" />
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="">All tasks</option>
+                <option value="open">Open</option>
+                <option value="done">Completed</option>
+              </select>
+            </label>
+          </form>
+          <div class="task-list"></div>
+          <p class="task-summary muted" aria-live="polite"></p>
+        </section>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

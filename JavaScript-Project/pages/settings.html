@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>Settings | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="settings">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="page-heading">
+          <div>
+            <h1>Settings</h1>
+            <p>Manage preferences and back up your workspace.</p>
+          </div>
+          <div class="actions"></div>
+        </header>
+        <div class="settings-layout">
+          <section class="panel">
+            <header class="panel-head">
+              <div><h2>Preferences</h2></div>
+            </header>
+            <form id="settings" class="settings-form">
+              <div class="form-grid">
+                <label>
+                  Color theme
+                  <select name="theme">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                  </select>
+                </label>
+                <label>
+                  Default tax (%)
+                  <input
+                    name="taxRate"
+                    type="number"
+                    value=""
+                    required
+                    min="0"
+                    max="100"
+                    step=".01"
+                  />
+                </label>
+              </div>
+              <div class="actions">
+                <button class="button primary" type="submit">
+                  Save preferences
+                </button>
+              </div>
+            </form>
+          </section>
+          <section class="panel">
+            <header class="panel-head">
+              <div><h2>Application data</h2></div>
+            </header>
+            <div class="settings-form">
+              <p>
+                Export a JSON backup, restore a previous backup, or start over
+                with the fictional catalog.
+              </p>
+              <div class="actions">
+                <button
+                  type="button"
+                  class="button"
+                  data-action="export"
+                  data-id=""
+                >
+                  Export JSON
+                </button>
+                <button
+                  type="button"
+                  class="button"
+                  data-action="import"
+                  data-id=""
+                >
+                  Import JSON
+                </button>
+                <button
+                  type="button"
+                  class="button danger"
+                  data-action="reset"
+                  data-id=""
+                >
+                  Reset demo data
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

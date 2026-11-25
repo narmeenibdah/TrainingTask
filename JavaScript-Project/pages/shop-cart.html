@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>Shopping cart | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="shop-cart">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="shop-heading shop-checkout-heading">
+          <h1>Shopping cart</h1>
+          <p>Review quantities and totals before placing your order.</p>
+        </header>
+        <div class="shop-cart-layout">
+          <section aria-labelledby="cart-items-title" class="cart-items">
+            <h2 id="cart-items-title">Items in your cart</h2>
+            <div data-cart></div>
+          </section>
+          <aside class="shop-summary">
+            <h2>Order summary</h2>
+            <div data-totals></div>
+            <p class="shop-note">
+              Checkout is simulated. No payment information is needed.
+            </p>
+            <button class="button primary" type="button" data-action="checkout">
+              Place order
+            </button>
+            <p class="form-error" role="alert" data-checkout-error></p>
+          </aside>
+        </div>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

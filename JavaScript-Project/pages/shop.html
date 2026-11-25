@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>Shop | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="shop">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="shop-heading shop-catalog-heading">
+          <div>
+            <h1 class="sf-display">Shop products</h1>
+            <p>Browse electronics, home essentials, outdoor gear and more. Check what is in stock as you shop.</p>
+            <a class="sf-button sf-button-primary tw:mt-4" href="#shop-filters">Browse the catalog</a>
+          </div>
+          <img src="../src/assets/images/boutique-display.jpg" alt="Bags and accessories arranged on wooden shelves in a bright shop" width="960" height="640" />
+        </header>
+        <div class="catalog-layout">
+          <form id="shop-filters" class="shop-filters" role="search" aria-label="Product filters">
+            <h2>Filter products</h2>
+            <label>
+              Search products
+              <input type="search" name="query" placeholder="Name or SKU" />
+            </label>
+            <label>
+              Category
+              <select name="category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label>
+              Availability
+              <select name="availability">
+                <option value="">All products</option>
+                <option value="in-stock">In stock</option>
+              </select>
+            </label>
+            <label>
+              Sort by
+              <select name="sort">
+                <option value="">Name</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+            </label>
+            <button class="button small" type="reset" data-clear-filters>Clear filters</button>
+          </form>
+          <section class="catalog-results" aria-label="Product results">
+            <p class="shop-count" aria-live="polite" data-count></p>
+            <div data-catalog></div>
+          </section>
+        </div>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>
+

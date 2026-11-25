@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Run inventory, point of sale and online orders together with StockFlow." />
+  <title>StockFlow | Inventory, point of sale and online orders</title>
+  <script type="module" src="./src/js/home-entry.js"></script>
+</head>
+<body data-page="landing">
+  <a class="sf-skip" href="#content">Skip to content</a>
+  <div id="app">
+    <header class="site-header" data-public-header>
+      <div class="sf-frame site-nav">
+        <a class="sf-wordmark" data-brand href="./index.html" aria-label="StockFlow home">StockFlow</a>
+        <nav id="public-nav" aria-label="Public">
+          <a href="#workflow">How it works</a>
+          <a href="#platform">Platform</a>
+          <a href="#workspace">Workspace</a>
+          <a class="site-register-mobile" href="./pages/register.html" data-register-link>Create account</a>
+        </nav>
+        <div class="site-actions">
+          <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme"></button>
+          <a class="site-sign-in" href="./pages/login.html" data-workspace-link>Sign in</a>
+          <a class="sf-button sf-button-primary site-register" href="./pages/register.html" data-register-link>Create account</a>
+          <button class="icon-button site-menu" type="button" data-menu aria-controls="public-nav" aria-expanded="false" aria-label="Toggle public navigation">
+            <span data-home-icon="menu" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="sf-frame">
+          <div class="hero-copy">
+            <p class="sf-label">Inventory · Point of sale · Online store</p>
+            <h1 id="hero-title" class="sf-display">Every item, <em>accounted for.</em></h1>
+            <p>Run your stockroom, checkout counter, and online store from one connected catalog.</p>
+            <div class="home-actions">
+              <a class="sf-button sf-button-primary" href="./pages/login.html" data-demo-link>Open the workspace</a>
+              <a class="sf-button" href="#workflow">See how it works</a>
+            </div>
+          </div>
+          <div class="hero-stage">
+            <div class="demo-frame">
+              <div class="demo-bar"><span data-home-icon="dashboard" aria-hidden="true"></span> Overview <span>Sample workspace</span></div>
+              <div class="demo-metrics">
+                <dl><dt>Products</dt><dd data-sample-products></dd></dl>
+                <dl><dt>Units on hand</dt><dd data-sample-units></dd></dl>
+                <dl><dt>Low stock</dt><dd data-sample-low></dd></dl>
+              </div>
+              <div class="demo-ledger">
+                <h2>Inventory health</h2>
+                <div><span>Available</span><meter min="0" value="0" max="1" data-stock-meter aria-label="Share of products available"></meter><strong data-sample-available></strong></div>
+                <div><span>Out of stock</span><strong data-sample-out></strong></div>
+                <details class="demo-alerts">
+                  <summary>See what needs attention</summary>
+                  <ul data-demo-alerts></ul>
+                </details>
+              </div>
+            </div>
+            <figure class="hero-photo">
+              <img src="./src/assets/images/prd1.jpg" alt="Mechanical keyboard on a wooden desk" width="900" height="600" fetchpriority="high" />
+              <figcaption>One catalog for the counter and the storefront</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="workflow" class="sf-frame home-section" data-reveal>
+        <div class="section-intro">
+          <h2 class="sf-display">Follow a sale from shelf to report.</h2>
+          <p>Explore the StockFlow workflow with a sample catalog.</p>
+        </div>
+        <div class="workflow" data-workflow>
+          <div class="workflow-tabs" role="tablist" aria-label="Sales workflow">
+            <button class="sf-tab" type="button" id="tab-receive" role="tab" aria-selected="true" aria-controls="step-receive" tabindex="0">Receive stock</button>
+            <button class="sf-tab" type="button" id="tab-checkout" role="tab" aria-selected="false" aria-controls="step-checkout" tabindex="-1">Run checkout</button>
+            <button class="sf-tab" type="button" id="tab-report" role="tab" aria-selected="false" aria-controls="step-report" tabindex="-1">Review results</button>
+          </div>
+          <article class="workflow-panel" id="step-receive" role="tabpanel" aria-labelledby="tab-receive" tabindex="0">
+            <div><h3>See what came in.</h3><p>Record stock movements, check balances and catch products below their reorder point.</p><a class="sf-text-link" href="./pages/inventory.html">Open inventory</a></div>
+            <div class="workflow-preview">
+              <img src="./src/assets/images/home-preview-inventory.jpg" alt="StockFlow inventory balances and reorder levels for five products" data-preview-theme="light" loading="lazy" />
+              <img src="./src/assets/images/home-preview-inventory-dark.jpg" alt="StockFlow stock movement ledger and inventory balances" data-preview-theme="dark" loading="lazy" />
+            </div>
+          </article>
+          <article class="workflow-panel" id="step-checkout" role="tabpanel" aria-labelledby="tab-checkout" tabindex="0" hidden>
+            <div><h3>Turn stock into a sale.</h3><p>Ring up a purchase, review the total and issue a printable invoice.</p><a class="sf-text-link" href="./pages/sales.html">Open checkout</a></div>
+            <div class="workflow-preview">
+              <img src="./src/assets/images/home-preview-sale.jpg" alt="StockFlow point of sale cart and checkout totals" data-preview-theme="light" loading="lazy" />
+              <img src="./src/assets/images/home-preview-sale-dark.jpg" alt="StockFlow point of sale cart and checkout totals" data-preview-theme="dark" loading="lazy" />
+            </div>
+          </article>
+          <article class="workflow-panel" id="step-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
+            <div><h3>Read the numbers behind each sale.</h3><p>Compare monthly revenue and see which products are driving sales.</p><a class="sf-text-link" href="./pages/reports.html">Open reports</a></div>
+            <div class="workflow-preview">
+              <img src="./src/assets/images/home-preview-report.jpg" alt="StockFlow monthly revenue report" data-preview-theme="light" loading="lazy" />
+              <img src="./src/assets/images/home-preview-report-dark.jpg" alt="StockFlow monthly revenue report" data-preview-theme="dark" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="platform" class="home-platform home-section" data-reveal>
+        <div class="sf-frame platform-layout">
+          <div class="platform-photo">
+            <img src="./src/assets/images/prd14.jpg" alt="French press and coffee equipment on a wooden counter" loading="lazy" />
+            <a class="sf-button" href="./pages/register.html" data-customer-link>Create a customer account</a>
+          </div>
+          <div>
+            <h2 class="sf-display">One catalog. Two places to shop.</h2>
+            <p>A purchase at the counter and an online order both draw from the same inventory.</p>
+            <dl class="platform-list">
+              <div><dt>Manage products and stock</dt><dd>Organize products by category, link suppliers and maintain a history of stock movements.</dd></div>
+              <div><dt>Give customers a storefront</dt><dd>Let customers check availability, place orders and revisit their invoices.</dd></div>
+              <div><dt>Review store performance</dt><dd>Track revenue, stock value and best sellers from the same records.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section id="workspace" class="sf-frame home-section" data-reveal>
+        <div class="home-cta">
+          <div><h2 class="sf-display">Explore StockFlow with sample data.</h2><p>Sign in to the workspace or create a customer account to try the store.</p></div>
+          <div class="home-actions">
+            <a class="sf-button sf-button-primary" href="./pages/login.html" data-demo-link>Open the workspace</a>
+            <a class="sf-button" href="./pages/register.html" data-register-link>Create account</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer sf-inverse">
+      <div class="sf-frame footer-grid">
+        <div><a class="sf-wordmark" data-brand href="./index.html" aria-label="StockFlow home">StockFlow</a><p>Inventory, sales and online orders.</p></div>
+        <nav aria-label="Footer platform"><strong>Platform</strong><a href="#workflow">How it works</a><a href="./pages/inventory.html">Inventory</a><a href="./pages/reports.html">Reporting</a></nav>
+        <nav aria-label="Footer workspace"><strong>Access</strong><a href="./pages/login.html" data-footer-access>Sign in</a><a href="./pages/register.html" data-register-link>Create account</a><a href="./pages/practice.html">Practice Center</a></nav>
+      </div>
+    </footer>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
+

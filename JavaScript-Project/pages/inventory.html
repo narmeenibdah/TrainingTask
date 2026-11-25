@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>Inventory | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="inventory">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="page-heading">
+          <div>
+            <h1>Inventory</h1>
+            <p>Track available stock, reorder levels, and movement history.</p>
+          </div>
+          <div class="actions">
+            <button
+              type="button"
+              class="button primary"
+              data-action="move"
+              data-id=""
+            >
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Record movement
+            </button>
+          </div>
+        </header>
+        <div data-summary></div>
+        <section class="panel">
+          <form data-filters class="filters">
+            <label class="search-control">
+              <span class="sr-only">Search</span>
+              <svg
+                aria-hidden="true"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m15 15 5 5" />
+              </svg>
+              <input
+                type="search"
+                name="query"
+                placeholder="Search product or SKU…"
+              />
+            </label>
+            <label>
+              Availability
+              <select name="stock">
+                <option value="">All stock</option>
+                <option value="In stock">In stock</option>
+                <option value="Low stock">Low stock</option>
+                <option value="Out of stock">Out of stock</option>
+              </select>
+            </label>
+          </form>
+          <div data-stock></div>
+        </section>
+        <section class="panel inventory-history">
+          <header class="panel-head">
+            <div>
+              <h2>Movement history</h2>
+              <p>Stock changes appear here as soon as they are recorded.</p>
+            </div>
+            <label>
+              Movement type
+              <select name="history">
+                <option value="">All movements</option>
+                <option value="Opening balance">Opening balance</option>
+                <option value="Adjustment">Adjustment</option>
+                <option value="Stock in">Stock in</option>
+                <option value="Stock out">Stock out</option>
+                <option value="Sale">Sale</option>
+                <option value="Order cancellation">Order cancellation</option>
+              </select>
+            </label>
+          </header>
+          <div data-history></div>
+        </section>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

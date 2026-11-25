@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>JavaScript Practice Center | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="practice">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="page-heading">
+          <div>
+            <h1>JavaScript Practice Center</h1>
+            <p>Work through Days 12–15 using the StockFlow codebase.</p>
+          </div>
+          <div class="actions"></div>
+        </header>
+        <section class="panel">
+          <header class="panel-head">
+            <div><h2>Day 12 · JavaScript logic</h2></div>
+          </header>
+          <div class="practice-body">
+            <p>
+              Attempt at least six challenges independently before requesting
+              solutions. Include J-B02, J-B05, and J-B07.
+            </p>
+            <div data-challenges></div>
+          </div>
+        </section>
+        <section class="panel">
+          <header class="panel-head">
+            <div><h2>Day 13 · DOM and storage</h2></div>
+          </header>
+          <div class="practice-body">
+            <p>
+              Use Task Manager to create, edit, filter, and complete a task.
+              Reload the page and identify which state survived and where it was
+              stored.
+            </p>
+            <div class="actions">
+              <a class="button" href="./tasks.html">Open Task Manager</a>
+              <button
+                type="button"
+                class="button small"
+                data-action="download"
+                data-id="day-13/README.md"
+              >
+                Download lab
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <header class="panel-head">
+            <div><h2>Day 14 · API and modules</h2></div>
+          </header>
+          <div class="practice-body">
+            <p>
+              GET reads a sample post. POST, PUT, PATCH, and DELETE simulate
+              writes. JSONPlaceholder returns a response without saving your
+              changes.
+            </p>
+            <form id="api-practice" class="form-grid">
+              <label>
+                HTTP method
+                <select name="method">
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                  <option value="PUT">PUT</option>
+                  <option value="PATCH">PATCH</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+              </label>
+              <label>
+                Post ID
+                <input
+                  name="id"
+                  type="number"
+                  value="1"
+                  required
+                  min="1"
+                  max="100"
+                  step="1"
+                />
+              </label>
+              <label>
+                Sample title
+                <input
+                  name="title"
+                  type="text"
+                  value="StockFlow practice"
+                  required
+                  maxlength="100"
+                />
+              </label>
+              <button class="button primary" type="submit">Send request</button>
+            </form>
+            <pre data-response aria-live="polite">Waiting for a request.</pre>
+            <div class="actions">
+              <button
+                type="button"
+                class="button small"
+                data-action="download"
+                data-id="day-14/README.md"
+              >
+                Download lab
+              </button>
+              <button
+                type="button"
+                class="button small"
+                data-action="download"
+                data-id="day-14/refactor.js"
+              >
+                Download refactor starter
+              </button>
+              <button
+                type="button"
+                class="button small"
+                data-action="download"
+                data-id="day-14/broken-async.js"
+              >
+                Download debugging starter
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <header class="panel-head">
+            <div><h2>Day 15 · Assessment practice</h2></div>
+          </header>
+          <div class="practice-body">
+            <p>
+              Practice reconstructing a layout, tracing a checkout, explaining
+              event delegation, and debugging an API request.
+            </p>
+            <div class="actions">
+              <button
+                type="button"
+                class="button small"
+                data-action="download"
+                data-id="day-15/ASSESSMENT.md"
+              >
+                Download practice questions
+              </button>
+              <button
+                type="button"
+                class="button small"
+                data-action="download"
+                data-id="day-15/REFERENCE.md"
+              >
+                Download reference notes
+              </button>
+            </div>
+          </div>
+        </section>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

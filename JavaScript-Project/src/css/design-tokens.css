@@ -1,0 +1,86 @@
+/* StockFlow semantic design tokens shared by every Vite entry. */
+@theme inline {
+  --font-sans: Manrope, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+  --color-sf-canvas: var(--sf-canvas);
+  --color-sf-surface: var(--sf-surface);
+  --color-sf-layer: var(--sf-layer);
+  --color-sf-ink: var(--sf-ink);
+  --color-sf-muted: var(--sf-muted);
+  --color-sf-line: var(--sf-line);
+  --color-sf-control: var(--sf-control);
+  --color-sf-action: var(--sf-action);
+  --color-sf-on-action: var(--sf-on-action);
+  --color-sf-accent: var(--sf-accent);
+  --color-sf-active: var(--sf-active);
+  --color-sf-graphite: var(--sf-graphite);
+  --color-sf-inverse-ink: var(--sf-inverse-ink);
+  --color-sf-inverse-muted: var(--sf-inverse-muted);
+  --color-sf-inverse-line: var(--sf-inverse-line);
+  --color-sf-plum-light: var(--sf-plum-light);
+  --color-sf-plum-wash: #e9d9e6;
+  --color-sf-danger: var(--sf-danger);
+  --color-sf-danger-bg: var(--sf-danger-bg);
+  --radius-sf-control: 0.4rem;
+  --radius-sf-frame: 0.8rem;
+  --shadow-sf-overlay: var(--sf-overlay-shadow);
+  --spacing: 0.25rem;
+}
+
+@layer base {
+  :root {
+    --sf-graphite: #252229;
+    --sf-graphite-panel: #403344;
+    --sf-plum-light: #d8b1d0;
+    --sf-inverse-ink: #f1edf0;
+    --sf-inverse-muted: #cdc4ce;
+    --sf-inverse-line: #55505a;
+    --sf-overlay: rgb(27 26 29 / 58%);
+    --sf-overlay-shadow: 0 18px 42px rgb(27 26 29 / 13%);
+    --sf-radius: .6rem;
+  }
+  :root {
+    color-scheme: light;
+    --sf-canvas: #f7f5f7;
+    --sf-surface: #fffdfd;
+    --sf-layer: #eee9ee;
+    --sf-ink: #242129;
+    --sf-muted: #625a63;
+    --sf-line: #d9d5d7;
+    --sf-control: #92878f;
+    --sf-action: #252229;
+    --sf-on-action: #fffdfd;
+    --sf-accent: #704663;
+    --sf-active: #ede1eb;
+    --sf-action-hover: #49404a;
+    --sf-success: #285e45;
+    --sf-success-bg: #e0efe7;
+    --sf-warning: #745013;
+    --sf-warning-bg: #f6ecd5;
+    --sf-danger: #952d3a;
+    --sf-danger-bg: #f9e5e9;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --sf-canvas: #19171d;
+    --sf-surface: #24212a;
+    --sf-layer: #302a35;
+    --sf-ink: #f1edf0;
+    --sf-muted: #bdb3bf;
+    --sf-line: #46424a;
+    --sf-control: #877d8b;
+    --sf-action: #f1edf0;
+    --sf-on-action: #242129;
+    --sf-accent: #d8b1d0;
+    --sf-active: #443441;
+    --sf-action-hover: #d8b1d0;
+    --sf-success: #b9e3c9;
+    --sf-success-bg: #2b4537;
+    --sf-warning: #f5d48e;
+    --sf-warning-bg: #493a24;
+    --sf-danger: #ffc0c9;
+    --sf-danger-bg: #4a2b34;
+  }
+}
+
+

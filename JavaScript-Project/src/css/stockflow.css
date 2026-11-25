@@ -1,0 +1,18 @@
+@import 'tailwindcss' prefix(tw) source(none);
+@import './design-tokens.css';
+@import './app.css' layer(components);
+@import './shop.css' layer(components);
+@import './components.css';
+@import './home.css';
+@import './auth.css';
+@source '../../index.html';
+@source '../../pages';
+@source '../js';
+
+@font-face {
+  font-family: Manrope;
+  src: url('../assets/fonts/manrope-variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+

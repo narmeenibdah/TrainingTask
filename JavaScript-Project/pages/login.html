@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in | StockFlow</title>
+  <script type="module" src="../src/js/public-entry.js"></script>
+</head>
+<body data-page="login">
+  <a class="sf-skip" href="#content">Skip to content</a>
+  <div id="app">
+    <template id="auth-content">
+      <header>
+        <span class="auth-symbol" data-icon="layers" aria-hidden="true"></span>
+        <h1 id="auth-title" class="sf-display">Sign in to StockFlow</h1>
+        <p>Access your workspace or continue shopping.</p>
+      </header>
+      <form class="identity-form">
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="120" required /></label>
+        <div class="password-field">
+          <label>Password<input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+          <button class="password-toggle" type="button" data-visibility aria-controls="password" aria-pressed="false">Show</button>
+        </div>
+        <p class="form-error" role="alert"></p>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <p class="identity-switch">New to StockFlow? <a class="sf-text-link" href="./register.html">Create a customer account</a></p>
+    </template>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

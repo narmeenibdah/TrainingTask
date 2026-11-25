@@ -1,0 +1,47 @@
+@layer components {
+  .auth-header { @apply tw:border-b tw:border-sf-line tw:bg-sf-surface; }
+  .auth-header > div { @apply tw:flex tw:min-h-16 tw:items-center tw:justify-between; }
+
+  .auth-main {
+    @apply tw:relative tw:isolate tw:grid tw:min-h-[calc(100dvh-4rem)] tw:content-center tw:justify-items-center tw:gap-5 tw:bg-sf-layer tw:px-4 tw:py-7 tw:sm:py-10;
+    overflow: clip;
+  }
+
+  .auth-main::before,
+  .auth-main::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: min(55vw, 33rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--sf-line);
+    border-radius: 20%;
+    transform: rotate(-26deg);
+  }
+
+  .auth-main::before { inset: 2rem auto auto -12%; background: var(--sf-active); }
+  .auth-main::after { inset: auto -15% 1rem auto; background: var(--sf-canvas); }
+
+  .auth-card {
+    @apply tw:grid tw:w-full tw:max-w-md tw:gap-5 tw:rounded-sf-frame tw:border tw:border-sf-line tw:bg-sf-surface tw:p-5 tw:shadow-sf-overlay tw:sm:p-8;
+  }
+
+  .auth-card h1 { font-size: clamp(1.8rem, 4vw, 2.35rem); text-wrap: initial; }
+  .auth-card header > p { @apply tw:mt-2 tw:text-sm; }
+  .auth-symbol {
+    @apply tw:mb-3 tw:grid tw:size-11 tw:place-items-center tw:rounded-sf-control tw:bg-sf-active tw:text-sf-accent;
+  }
+
+  .identity-form { @apply tw:grid tw:gap-3; }
+  .identity-form label { @apply tw:grid tw:gap-1.5 tw:text-sm tw:font-bold; }
+  .identity-form input { @apply tw:min-h-11 tw:w-full tw:bg-sf-canvas tw:px-3 tw:text-base; }
+  .identity-form input:user-invalid { border-color: var(--sf-danger); }
+  .identity-form .button.primary { @apply tw:mt-1 tw:min-h-11 tw:w-full; }
+  .identity-form small { @apply tw:-mt-2 tw:text-sf-muted; }
+  .identity-switch { @apply tw:flex tw:flex-wrap tw:gap-x-2 tw:gap-y-1 tw:border-t tw:border-sf-line tw:pt-4 tw:text-sm; }
+  .password-field { @apply tw:relative; }
+  .password-field input { @apply tw:pr-18; }
+  .password-toggle {
+    @apply tw:absolute tw:right-1 tw:bottom-1 tw:min-h-9 tw:rounded-sf-control tw:px-2.5 tw:text-sm tw:font-bold tw:text-sf-accent tw:hover:bg-sf-active;
+  }
+}

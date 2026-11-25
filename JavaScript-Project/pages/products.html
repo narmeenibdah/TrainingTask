@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>Products | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="products">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="page-heading">
+          <div>
+            <h1>Products</h1>
+            <p>Manage your catalog, pricing, and stock levels.</p>
+          </div>
+          <div class="actions">
+            <button
+              type="button"
+              class="button primary"
+              data-action="new"
+              data-id=""
+            >
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add product
+            </button>
+          </div>
+        </header>
+        <section class="panel list-panel">
+          <form data-filters class="filters">
+            <label class="search-control">
+              <span class="sr-only">Search</span>
+              <svg
+                aria-hidden="true"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m15 15 5 5" />
+              </svg>
+              <input
+                type="search"
+                name="query"
+                placeholder="Search name or SKU…"
+              />
+            </label>
+            <label>
+              Category
+              <select name="category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label>
+              Availability
+              <select name="stock">
+                <option value="">All stock</option>
+                <option value="In stock">In stock</option>
+                <option value="Low stock">Low stock</option>
+                <option value="Out of stock">Out of stock</option>
+              </select>
+            </label>
+            <label>
+              Min price
+              <input name="min" type="number" value="" min="0" step=".01" />
+            </label>
+            <label>
+              Max price
+              <input name="max" type="number" value="" min="0" step=".01" />
+            </label>
+            <label>
+              Sort by
+              <select name="sort">
+                <option value="name">Name A–Z</option>
+                <option value="reverse">Name Z–A</option>
+                <option value="price">Price low to high</option>
+                <option value="priceDown">Price high to low</option>
+                <option value="quantity">Stock low to high</option>
+                <option value="new">Newest</option>
+              </select>
+            </label>
+            <button
+              type="button"
+              class="button view-toggle"
+              data-action="view"
+              data-id=""
+            >
+              Grid view
+            </button>
+          </form>
+          <div data-results></div>
+        </section>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

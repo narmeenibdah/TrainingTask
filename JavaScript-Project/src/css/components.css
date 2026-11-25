@@ -1,0 +1,33 @@
+@layer components {
+  .sf-wordmark {
+    @apply tw:inline-flex tw:w-fit tw:items-center tw:gap-2.5 tw:text-[1.15rem] tw:leading-none tw:font-extrabold tw:tracking-[-.045em];
+  }
+  .sf-mark {
+    @apply tw:grid tw:size-8 tw:shrink-0 tw:place-items-center tw:rounded-sf-control tw:bg-sf-action tw:text-sf-on-action;
+  }
+  .sf-inverse .sf-mark { @apply tw:bg-sf-plum-wash tw:text-sf-graphite; }
+  .sf-inverse :focus-visible { outline-color: var(--sf-plum-light); }
+
+  .button,
+  .sf-button {
+    @apply tw:inline-flex tw:min-h-10 tw:w-fit tw:items-center tw:justify-center tw:gap-2 tw:rounded-sf-control tw:border tw:border-sf-control tw:bg-sf-surface tw:px-3.5 tw:py-2 tw:text-sm tw:leading-tight tw:font-bold tw:text-sf-ink tw:motion-safe:transition-colors;
+  }
+  .button:hover:not(:disabled),
+  .sf-button:hover:not(:disabled) {
+    @apply tw:border-sf-accent tw:bg-sf-active tw:text-sf-accent;
+  }
+  .button.primary,
+  .sf-button-primary {
+    @apply tw:border-transparent tw:bg-sf-action tw:text-sf-on-action;
+  }
+  .button.primary:hover:not(:disabled),
+  .sf-button-primary:hover:not(:disabled) {
+    background: var(--sf-action-hover);
+    color: var(--sf-on-action);
+  }
+  .button.small { @apply tw:min-h-8 tw:px-2.5 tw:py-1.5 tw:text-xs; }
+  .button.danger { @apply tw:text-sf-danger; }
+  .icon-button {
+    @apply tw:inline-grid tw:size-9 tw:shrink-0 tw:cursor-pointer tw:place-items-center tw:rounded-sf-control tw:border tw:border-sf-line tw:bg-sf-surface tw:text-sf-ink tw:motion-safe:transition-colors tw:hover:border-sf-accent tw:hover:bg-sf-active tw:hover:text-sf-accent;
+  }
+}

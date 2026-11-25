@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f2" />
+    <title>User Profile | StockFlow</title>
+    <script type="module" src="../src/js/main.js"></script>
+  </head>
+  <body data-page="profile">
+    <a class="skip" href="#content">Skip to content</a>
+    <div id="app">
+      <template id="page-content">
+        <header class="page-heading">
+          <div>
+            <h1>User Profile</h1>
+            <p>Manage the personal details displayed in your demo workspace.</p>
+          </div>
+          <div class="actions">
+            <button
+              type="button"
+              class="button"
+              data-action="logout"
+              data-id=""
+            >
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M11 4H5v16h6m4-13 5 5-5 5m-6-5h11" />
+              </svg>
+              Sign out
+            </button>
+          </div>
+        </header>
+        <section class="panel">
+          <header class="panel-head">
+            <div>
+              <h2>Profile details</h2>
+              <p>The demo sign-in account is fixed.</p>
+            </div>
+          </header>
+          <form class="settings-form">
+            <div class="form-grid">
+              <label>
+                Full name
+                <input
+                  name="name"
+                  type="text"
+                  value=""
+                  required
+                  maxlength="80"
+                />
+              </label>
+              <label>
+                Contact email
+                <input
+                  name="email"
+                  type="email"
+                  value=""
+                  required
+                  maxlength="100"
+                />
+              </label>
+              <label>
+                Role
+                <input
+                  name="role"
+                  type="text"
+                  value=""
+                  required
+                  maxlength="70"
+                />
+              </label>
+            </div>
+            <div class="actions">
+              <button class="button primary" type="submit">Save profile</button>
+            </div>
+            <p class="form-error" role="alert"></p>
+          </form>
+        </section>
+      </template>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

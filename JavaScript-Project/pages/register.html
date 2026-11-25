@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create a customer account | StockFlow</title>
+  <script type="module" src="../src/js/public-entry.js"></script>
+</head>
+<body data-page="register">
+  <a class="sf-skip" href="#content">Skip to content</a>
+  <div id="app">
+    <template id="auth-content">
+      <header>
+        <span class="auth-symbol" data-icon="cart" aria-hidden="true"></span>
+        <h1 id="auth-title" class="sf-display">Create a customer account</h1>
+        <p>Shop the catalog, track orders, and access your invoices.</p>
+      </header>
+      <form class="identity-form">
+        <label>Full name<input name="name" autocomplete="name" maxlength="80" required /></label>
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="120" required /></label>
+        <div class="password-field">
+          <label>Password<input id="password" name="password" type="password" autocomplete="new-password" maxlength="128" minlength="8" aria-describedby="password-hint" required /></label>
+          <button class="password-toggle" type="button" data-visibility aria-controls="password" aria-pressed="false">Show</button>
+        </div>
+        <small id="password-hint">Use at least 8 characters.</small>
+        <div class="password-field">
+          <label>Confirm password<input id="confirmation" name="confirmation" type="password" autocomplete="new-password" maxlength="128" required /></label>
+          <button class="password-toggle" type="button" data-visibility aria-label="Show confirmation password" aria-controls="confirmation" aria-pressed="false">Show</button>
+        </div>
+        <p class="form-error" role="alert"></p>
+        <button class="button primary" type="submit">Create account</button>
+      </form>
+      <p class="identity-switch">Already have an account? <a class="sf-text-link" href="./login.html">Sign in</a></p>
+    </template>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
