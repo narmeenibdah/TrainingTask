@@ -1,0 +1,18 @@
+﻿:root {
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #182238;
+  background: #f4f6fb;
+  font-synthesis: none;
+  --ink: #182238;
+  --muted: #465269;
+  --border: #e0e5ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #5267e8; outline-offset: 3px; }
+
+
