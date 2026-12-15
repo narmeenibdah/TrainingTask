@@ -13,6 +13,7 @@ This repository contains projects and exercises completed during the Grids Apps 
 | [JavaScript](./JavaScript-Project/) | StockFlow, an inventory and simulated sales workspace built with vanilla JavaScript. |
 | [Tailwind CSS](./Tailwind-Project/) | GlowSpace, a beauty studio demo for customer bookings, shop orders, and studio administration. |
 | [React & TypeScript](./React-TypeScript/) | Orderline, an operations dashboard for customers, orders, and inventory. See the [Orderline project README](./React-TypeScript/README.md) for setup and a walkthrough. |
+| [Next.js / TenantDesk](./Nextjs-Advanced/) | A multi-tenant CRM for managing customers, companies, deals, and follow-up tasks with role-based access. |
 
 ## HTML & CSS
 
