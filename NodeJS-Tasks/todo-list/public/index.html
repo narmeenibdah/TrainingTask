@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Tasks · TaskFlow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=20261217-r5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="script.js?v=fullboard3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark">TF</span><span><strong>TaskFlow</strong><small>Project workspace</small></span></a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <button type="button" data-view="" class="active">My board <span class="nav-count"></span></button>
+      <button type="button" data-view="Today">Today <span class="nav-count"></span></button>
+      <button type="button" data-view="Upcoming">Upcoming <span class="nav-count"></span></button>
+      <button type="button" data-view="Overdue">Overdue <span class="nav-count"></span></button>
+    </nav>
+  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="plus" d="M5 12h14M12 5v14"/>
+      <path id="cross" d="M6 6l12 12M6 18L18 6"/>
+      <path id="check" d="M4 12l5 5L20 6"/>
+      <path id="calendar" d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/>
+      <path id="lines" d="M4 6h16M4 11h16M4 16h10"/>
+      <path id="checks" d="M3 4h18v17H3zM7 12l4 4 6-7"/>
+    </defs>
+  </svg>
+
+  <form id="filters" popover>
+    <h2>Filter cards</h2>
+    <label>List<select id="status"><option value="">All cards</option></select></label>
+    <label>Label<select id="labelFilter"><option value="">All labels</option></select></label>
+    <label>Due date<select id="dateFilter">
+      <option value="">Any date</option><option>Has due date</option><option>No due date</option>
+      <option>Today</option><option>Upcoming</option><option>Overdue</option>
+    </select></label>
+    <button type="button" id="clear">Clear filters</button>
+    <button type="button" popovertarget="filters" popovertargetaction="hide" class="primary">Done</button>
+  </form>
+  <main>
+    <header>
+      <div class="title-block"><p>Workspace</p><h1>My Tasks</h1></div>
+      <button id="reset" hidden>Clear filters <svg viewBox="0 0 24 24"><use href="#cross"/></svg></button>
+      <button id="create" class="primary"><svg viewBox="0 0 24 24"><use href="#plus"/></svg>New Task</button>
+    </header>
+    <section class="task-summary" aria-label="Task summary">
+      <div class="progress-ring">
+        <svg viewBox="0 0 72 72" role="img" aria-label="Task completion">
+          <circle class="ring-track" cx="36" cy="36" r="29"></circle>
+          <circle id="overallRing" class="ring-value" cx="36" cy="36" r="29"></circle>
+        </svg>
+        <strong id="percentDone">0%</strong>
+      </div>
+      <div class="summary-count"><span>Total tasks</span><strong id="totalCount">0</strong></div>
+      <div class="summary-count"><span>To do</span><strong id="todoCount">0</strong></div>
+      <div class="summary-count"><span>Pending</span><strong id="pendingCount">0</strong></div>
+      <div class="summary-count"><span>Completed</span><strong id="completedCount">0</strong></div>
+      <progress id="overall" hidden aria-label="Completion" max="100" value="0"></progress>
+    </section>
+    <section class="board-toolbar" aria-label="Task board controls">
+      <div class="toolbar-controls">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+        </label>
+        <label class="label-select">
+          <span>Labels</span>
+          <select id="labelQuick" aria-label="Filter by label">
+            <option value="">All labels</option>
+          </select>
+        </label>
+        <button id="filterButton" popovertarget="filters" aria-label="Filter">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg><span>Filter</span>
+        </button>
+        <div id="sideLabels" hidden></div>
+      </div>
+    </section>
+    <p role="alert" id="error"></p>
+    <div class="board"></div>
+  </main>
+
+  <template id="column">
+    <section>
+      <div class="heading">
+        <h2></h2><span class="count" aria-live="polite"></span>
+        <button class="menuButton" aria-label="List actions"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M5 12h0m7 0h0m7 0h0"/></svg></button>
+        <div class="menu" popover>
+          <button class="add">Add a card</button>
+          <button class="sort">Sort by title (A–Z)</button>
+        </div>
+      </div>
+      <ul></ul>
+
+      <small class="empty" hidden>No matching cards</small>
+      <button class="open"><svg viewBox="0 0 24 24"><use href="#plus"/></svg>Add a card</button>
+      <form class="composer" hidden>
+        <textarea rows="2" placeholder="Enter a title for this card..." aria-label="Card title"></textarea>
+        <p role="alert"></p>
+        <button class="primary">Add Card</button>
+        <button type="button" aria-label="Cancel"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button>
+      </form>
+    </section>
+  </template>
+  <template id="card">
+    <li tabindex="0" title="Open details · Alt + arrows to move">
+      <div class="tags"></div>
+      <div class="summary"><input type="checkbox"><span class="name"></span></div>
+      <div class="meta"></div>
+      <button class="edit" aria-label="Edit card"><svg viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg></button>
+    </li>
+  </template>
+
+  <dialog aria-labelledby="heading">
+    <form id="details">
+      <div class="heading">
+        <div class="dialog-title"><span class="status-mark"></span><h2 id="heading"></h2></div>
+        <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button>
+      </div>
+      <div class="layout">
+        <div>
+          <label>Card title<textarea id="title" rows="2" required placeholder="What needs to be done?"></textarea></label>
+          <label>Description<textarea id="description" rows="4" placeholder="Add a more detailed description..."></textarea></label>
+          <h3>Checklist <small id="progress"></small></h3>
+          <progress max="1" value="0" aria-label="Checklist progress"></progress>
+          <div id="items"></div>
+          <div class="line">
+            <input id="newItem" placeholder="Add a checklist item" aria-label="New checklist item">
+            <button type="button" id="addItem">Add</button>
+          </div>
+        </div>
+        <aside>
+          <label><span id="destinationLabel">Move card to</span><select id="destination"></select></label>
+          <label>Due date<input id="due" type="date"></label>
+          <button type="button" id="removeDate">Remove date</button>
+          <h3>Labels</h3>
+          <div id="colors"></div>
+        </aside>
+      </div>
+      <footer>
+        <button class="primary" id="save">Save changes</button>
+        <button type="button" id="duplicate"><svg viewBox="0 0 24 24"><path d="M8 8h11v11H8zM5 16H4V5h11v1"/></svg>Duplicate</button>
+        <button type="button" id="delete"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5"/></svg>Delete</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

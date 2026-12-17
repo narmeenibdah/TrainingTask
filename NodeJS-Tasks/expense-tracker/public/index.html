@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=20261217-r5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-mark">ET</span><span><strong>Expense Tracker</strong><small>Financial workspace</small></span></a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#history">Transactions</a>
+      <a href="#breakdown">Analytics</a>
+    </nav>
+  </header>
+  <div id="shade" hidden></div>
+  <div class="sidebar" id="workspace" role="navigation" aria-label="Workspace">
+    <div class="identity"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h16V7m0 5h-6v5h6"/></svg><span>Expense Tracker</span>
+    </div>
+    <div id="sideContent">
+      <div class="caption">Workspace</div>
+      <a href="#overview" class="shortcut" aria-current="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+      <a href="#breakdown" class="shortcut"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8"/></svg>By category</a>
+      <a href="#history" class="shortcut"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>Expense history</a>
+      
+      
+      <button id="toggleSide" type="button" aria-controls="sideContent" aria-expanded="true">
+        <svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM10 4v16m7-11-3 3 3 3"/></svg>
+        <span>Collapse sidebar</span>
+      </button>
+      <div class="local"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg>Saved in this browser</div>
+    </div>
+  </div>
+
+  <main class="wrap" id="overview">
+    <header class="page">
+      <h1>Spending overview</h1>
+      <time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg><span id="today"></span></time>
+      <button id="add" class="primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+        Add Expense
+      </button>
+    </header>
+    <section class="metrics" aria-label="All-time spending" aria-live="polite">
+      <div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h16V7m0 5h-6v5h6"/></svg>Total Expenses</span><strong id="total"></strong></div>
+      <div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>Total Transactions</span><strong id="count"></strong></div>
+      <div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M9 14l4-5 3 2 5-7m-5 0h5v5"/></svg>Highest Expense</span><strong id="highest"></strong></div>
+    </section>
+    <p role="alert" id="error"></p>
+    <div class="finance">
+    <section class="panel" id="history">
+      <div class="toolbar">
+        <h2 id="history-title">Expense history</h2>
+        <div class="filters">
+          <select id="filter" aria-label="Filter category"><option value="">All categories</option></select>
+          <input type="date" id="day" aria-label="Filter date">
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+      <table aria-labelledby="history-title">
+        <thead><tr>
+          <th>Expense</th><th>Category</th><th>Date</th><th>Amount</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+      <div class="empty" id="blank" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h16V7m0 5h-6v5h6"/></svg>
+        <h3>No expenses yet</h3>
+        <p>Record your first expense to see your spending breakdown.</p>
+        <button id="first">Add your first expense</button>
+      </div>
+      <div class="empty" id="no-match" hidden>
+        <h3>No matching expenses</h3>
+        <button id="clear">Reset filters</button>
+      </div>
+    </section>
+    <section class="panel" id="breakdown">
+      <h2>Spending by category</h2>
+      <div id="ring" aria-hidden="true"><div>Total spent<strong id="number"></strong></div></div>
+      <div id="groups"></div>
+    </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="mode">
+    <form id="entry" novalidate>
+      <header>
+        <h2 id="mode">Add Expense</h2>
+        <button type="button" id="close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
+        </button>
+      </header>
+      <label>Expense title
+        <input id="title" required autofocus placeholder="e.g. Lunch with friends" aria-describedby="title-error">
+        <small id="title-error"></small>
+      </label>
+      <label>Amount ($)
+        <input id="price" type="number" required min=".01" step=".01" max="99999999" placeholder="0.00" aria-describedby="price-error">
+        <small id="price-error"></small>
+      </label>
+      <label>Category
+        <select required id="category" aria-describedby="category-error"><option value="">Choose category</option></select>
+        <small id="category-error"></small>
+      </label>
+      <label>Date
+        <input type="date" required id="date" aria-describedby="date-error">
+        <small id="date-error"></small>
+      </label>
+      <p id="save-error" role="alert"></p>
+      <footer>
+        <button id="cancel" type="button">Cancel</button>
+        <button class="primary" id="submit">Add Expense</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>
